@@ -1,0 +1,392 @@
+@model LuxuryResort.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Đăng ký - Manchester Luxury Resort";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. Thiết lập Nền và Căn giữa */
+        body {
+            /* Ảnh nền và lớp phủ tối */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            /* Font chữ cơ bản */
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            /* Kỹ thuật căn giữa form */
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Căn giữa chiều dọc */
+            min-height: 100vh;
+            padding: 3rem 2rem; /* Thêm padding cho form dài và màn hình nhỏ */
+        }
+
+        /* Ẩn header và footer của layout chính */
+        .main-header, .main-footer {
+            display: none;
+        }
+
+        .main-content {
+            padding-top: 0;
+        }
+
+        /* 2. Thiết kế Hộp Đăng nhập/Đăng ký */
+        .login-box {
+            width: 100%;
+            max-width: 480px; /* Tăng nhẹ chiều rộng cho form đăng ký */
+            /* Hiệu ứng "Kính mờ" (Frosted Glass) */
+            background: rgba(10, 10, 10, 0.8); /* Nền đen mờ */
+            backdrop-filter: blur(10px); /* Hiệu ứng mờ */
+            -webkit-backdrop-filter: blur(10px);
+            padding: 3rem; /* Tăng khoảng đệm bên trong */
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Viền mờ */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Đổ bóng */
+            text-align: center;
+        }
+
+        /* 3. Logo và Tiêu đề */
+        .logo-container .logo-text {
+            font-family: 'Playfair Display', serif; /* Font chữ "quý phái" */
+            font-size: 2.5rem; /* Cỡ chữ cho logo */
+            font-weight: 600;
+            color: #D4AF37; /* Màu vàng đồng */
+            margin-bottom: 1.5rem; /* Giữ khoảng cách */
+            line-height: 1.2;
+        }
+
+        .login-box h2 {
+            font-family: 'Playfair Display', serif; /* Font chữ "quý phái" */
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #D4AF37; /* Màu vàng đồng (từ logo placeholder) */
+            margin-bottom: 0.5rem;
+        }
+
+        .login-box .subtitle {
+            font-size: 1rem;
+            font-weight: 300; /* Chữ mỏng nhẹ */
+            color: #ccc;
+            margin-bottom: 2.5rem; /* Tăng khoảng cách */
+        }
+
+        /* 4. Form Inputs và Labels */
+        form {
+            text-align: left; /* Căn trái nội dung trong form */
+        }
+
+        .input-group {
+            margin-bottom: 1.25rem; /* Giảm nhẹ khoảng cách do có nhiều field */
+        }
+
+            .input-group label {
+                display: block;
+                margin-bottom: 0.5rem;
+                font-size: 0.9rem;
+                color: #ddd;
+            }
+
+            .input-group .form-control {
+                width: 100%;
+                padding: 0.85rem 1rem;
+                background: rgba(255, 255, 255, 0.05); /* Nền input siêu mờ */
+                border: 1px solid #555;
+                border-radius: 6px;
+                color: #fff;
+                font-size: 1rem;
+                font-family: 'Montserrat', sans-serif;
+                transition: border-color 0.3s, box-shadow 0.3s;
+            }
+
+                .input-group .form-control:focus {
+                    background: rgba(255, 255, 255, 0.1);
+                    border-color: #D4AF37; /* Viền vàng khi focus */
+                    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3); /* Hào quang vàng */
+                    outline: none;
+                }
+
+                /* Tinh chỉnh cho Date Picker */
+                .input-group .form-control[type="date"] {
+                    color-scheme: dark; /* Gợi ý trình duyệt dùng theme tối cho date picker */
+                }
+
+                    .input-group .form-control[type="date"]:invalid {
+                        color: #888; /* Màu cho chữ placeholder "dd/mm/yyyy" */
+                    }
+
+                    .input-group .form-control[type="date"]:valid {
+                        color: #fff; /* Màu chữ khi đã chọn ngày */
+                    }
+
+        /* 5. Nút Đăng ký */
+        .login-button {
+            width: 100%;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 6px;
+            background-color: #D4AF37; /* Nền vàng */
+            color: #1a1a1a; /* Chữ đen/tối */
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            margin-top: 1rem;
+        }
+
+            .login-button:hover {
+                background-color: #EACD6D; /* Màu vàng sáng hơn khi hover */
+                box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            }
+
+        /* Hiển thị lỗi */
+        .text-danger {
+            font-size: 0.85rem;
+            padding-top: 5px;
+        }
+
+        /* Password Strength Indicator */
+        .password-strength {
+            margin-top: 8px;
+        }
+
+        .strength-bar {
+            width: 100%;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-text {
+            font-size: 0.8rem;
+            color: #ccc;
+            text-align: left;
+        }
+
+        /* Strength levels */
+        .strength-weak .strength-fill {
+            background-color: #ff4444;
+            width: 25%;
+        }
+
+        .strength-fair .strength-fill {
+            background-color: #ffaa00;
+            width: 50%;
+        }
+
+        .strength-good .strength-fill {
+            background-color: #ffdd00;
+            width: 75%;
+        }
+
+        .strength-strong .strength-fill {
+            background-color: #00ff00;
+            width: 100%;
+        }
+
+        /* 6. Link Đăng nhập */
+        .register-link {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+            .register-link a {
+                color: #D4AF37;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                .register-link a:hover {
+                    text-decoration: underline;
+                }
+
+    </style>
+}
+
+<div class="login-box">
+    <div class="logo-container">
+        <h1 class="logo-text">Manchester Luxury</h1>
+    </div>
+
+    <h2>Đăng ký tài khoản</h2>
+    <p class="subtitle">Tạo tài khoản để trải nghiệm dịch vụ đẳng cấp</p>
+
+    <form asp-action="RegisterUser" method="post">
+
+        <div class="input-group">
+            <label asp-for="FullName">Họ và tên *</label>
+            <input asp-for="FullName" class="form-control" autocomplete="name" aria-required="true" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="Email">Email *</label>
+            <input asp-for="Email" class="form-control" autocomplete="email" aria-required="true" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="Password">Mật khẩu *</label>
+            <input asp-for="Password" class="form-control" autocomplete="new-password" aria-required="true" id="password" />
+            <div class="password-strength">
+                <div class="strength-bar">
+                    <div class="strength-fill" id="strength-fill"></div>
+                </div>
+                <div class="strength-text" id="strength-text">Nhập mật khẩu để kiểm tra độ mạnh</div>
+            </div>
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="ConfirmPassword">Xác nhận mật khẩu *</label>
+            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="PhoneNumber">Số điện thoại</label>
+            <input asp-for="PhoneNumber" class="form-control" autocomplete="tel" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="DateOfBirth">Ngày sinh * (Phải trên 18 tuổi)</label>
+            <input asp-for="DateOfBirth" class="form-control" type="date" />
+            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="Address">Địa chỉ</label>
+            <input asp-for="Address" class="form-control" autocomplete="address-line1" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="Nationality">Quốc tịch</label>
+            <input asp-for="Nationality" class="form-control" />
+            <span asp-validation-for="Nationality" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="PassportNumber">Số hộ chiếu</label>
+            <input asp-for="PassportNumber" class="form-control" />
+            <span asp-validation-for="PassportNumber" class="text-danger"></span>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <button typeS="submit" class="login-button">Đăng Ký</button>
+    </form>
+
+    <div class="register-link">
+        <p>Đã có tài khoản? <a asp-action="LoginUser">Đăng nhập ngay</a></p>
+    </div>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.getElementById('password');
+            const strengthFill = document.getElementById('strength-fill');
+            const strengthText = document.getElementById('strength-text');
+            const strengthContainer = document.querySelector('.password-strength');
+
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                const strength = calculatePasswordStrength(password);
+                updateStrengthIndicator(strength);
+            });
+
+            function calculatePasswordStrength(password) {
+                let score = 0;
+                let feedback = [];
+
+                // Length check
+                if (password.length >= 8) score += 1;
+                else feedback.push('Ít nhất 8 ký tự');
+
+                // Lowercase check
+                if (/[a-z]/.test(password)) score += 1;
+                else feedback.push('Có chữ thường');
+
+                // Uppercase check
+                if (/[A-Z]/.test(password)) score += 1;
+                else feedback.push('Có chữ hoa');
+
+                // Number check
+                if (/\d/.test(password)) score += 1;
+                else feedback.push('Có số');
+
+                // Special character check
+                var specialChars = String.fromCharCode(33,64,35,36,37,94,38,42,40,41,44,46,63,34,58,123,125,124,60,62); // !@@#$%^&*(),.?":{}|<>
+                var hasSpecial = false;
+                for (var i = 0; i < specialChars.length; i++) {
+                    if (password.indexOf(specialChars[i]) >= 0) {
+                        hasSpecial = true;
+                        break;
+                    }
+                }
+                if (hasSpecial) score += 1;
+                else feedback.push('Có ký tự đặc biệt');
+
+                // Length bonus
+                if (password.length >= 12) score += 1;
+
+                return {
+                    score: score,
+                    feedback: feedback,
+                    length: password.length
+                };
+            }
+
+            function updateStrengthIndicator(strength) {
+                // Remove all strength classes
+                strengthContainer.className = 'password-strength';
+
+                if (strength.length === 0) {
+                    strengthFill.style.width = '0%';
+                    strengthText.textContent = 'Nhập mật khẩu để kiểm tra độ mạnh';
+                    return;
+                }
+
+                // Calculate percentage and level
+                const percentage = (strength.score / 6) * 100;
+                strengthFill.style.width = percentage + '%';
+
+                if (strength.score <= 2) {
+                    strengthContainer.classList.add('strength-weak');
+                    strengthText.textContent = 'Mật khẩu yếu - ' + strength.feedback.join(', ');
+                } else if (strength.score <= 3) {
+                    strengthContainer.classList.add('strength-fair');
+                    strengthText.textContent = 'Mật khẩu trung bình - ' + strength.feedback.join(', ');
+                } else if (strength.score <= 4) {
+                    strengthContainer.classList.add('strength-good');
+                    strengthText.textContent = 'Mật khẩu tốt - ' + strength.feedback.join(', ');
+                } else {
+                    strengthContainer.classList.add('strength-strong');
+                    strengthText.textContent = 'Mật khẩu mạnh!';
+                }
+            }
+        });
+    </script>
+}

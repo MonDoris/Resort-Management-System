@@ -1,0 +1,528 @@
+@model IEnumerable<LuxuryResort.Models.SpaTreatment>
+@using Microsoft.AspNetCore.Identity
+@using LuxuryResort.Areas.Identity.Data
+@inject SignInManager<LuxuryResortUser> SignInManager
+@{
+    ViewData["Title"] = "Serenity Spa - Liệu Pháp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var isLoggedIn = SignInManager.IsSignedIn(User);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/spa.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/menu.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+}
+
+<!-- Hero Section -->
+<section class="spa-hero-section">
+    <div class="hero-background" style="background-image:url('@Url.Content("~/lib/S1.png")')"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <i class="fas fa-spa"></i>
+            <span>Serenity Experience</span>
+        </div>
+        <h1 class="hero-title">Serenity Spa</h1>
+        <p class="hero-subtitle">Khám phá các liệu pháp thư giãn kết hợp tinh dầu và thảo dược thiên nhiên</p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">5+</div>
+                <div class="stat-label">Liệu pháp</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Thiên nhiên</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Đặt lịch</div>
+            </div>
+        </div>
+        <div class="hero-cta">
+            @if (isLoggedIn)
+            {
+                <button class="spa-btn-primary" onclick="openReservationModalSpa()">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Đặt lịch Spa</span>
+                </button>
+            }
+            else
+            {
+                <a href="/Home/LoginUser?returnUrl=@Context.Request.Path" class="spa-btn-primary">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Đặt lịch Spa</span>
+                </a>
+            }
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <span>Khám phá</span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- Overview Section -->
+<section class="spa-overview-section">
+    <div class="container">
+        <div class="overview-content">
+            <div class="overview-text">
+                <h2 class="section-title">Thiên Đường Thư Giãn</h2>
+                <p class="section-lead">
+                    Serenity Spa mang đến trải nghiệm spa đẳng cấp thế giới ngay tại resort của bạn. 
+                    Chúng tôi kết hợp các kỹ thuật massage truyền thống với những liệu pháp hiện đại, 
+                    sử dụng tinh dầu và thảo dược thiên nhiên để mang lại sự thư giãn tối đa cho cả 
+                    cơ thể và tâm trí.
+                </p>
+                <div class="overview-features">
+                    <div class="feature-item">
+                        <i class="fas fa-leaf"></i>
+                        <div>
+                            <h4>Tinh dầu thiên nhiên</h4>
+                            <p>100% từ thiên nhiên, không hóa chất</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-hands-helping"></i>
+                        <div>
+                            <h4>Chuyên gia giàu kinh nghiệm</h4>
+                            <p>Đội ngũ được đào tạo chuyên nghiệp</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-heart"></i>
+                        <div>
+                            <h4>Không gian thư giãn</h4>
+                            <p>Phòng spa riêng tư và yên tĩnh</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="overview-image">
+                <img src="~/lib/spa.png" alt="Serenity Spa">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="spa-benefits-section">
+    <div class="container">
+        <div class="benefits-header">
+            <h2 class="section-title">Lợi Ích Từ Spa</h2>
+            <p class="section-subtitle">Những điều tuyệt vời mà spa mang lại cho bạn</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Giảm Căng Thẳng</h3>
+                <p>Massage và liệu pháp spa giúp giải tỏa stress, thư giãn tâm trí</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <h3>Cải Thiện Giấc Ngủ</h3>
+                <p>Thư giãn sâu giúp bạn có giấc ngủ ngon và sâu hơn</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Tăng Cường Tuần Hoàn</h3>
+                <p>Kích thích lưu thông máu, cải thiện sức khỏe tổng thể</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-smile"></i>
+                </div>
+                <h3>Làm Đẹp Da</h3>
+                <p>Chăm sóc da mặt và body với tinh chất thiên nhiên</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Treatments Section -->
+<section class="spa-treatments-section">
+    <div class="container">
+        <div class="treatments-header">
+            <h2 class="section-title">Các Liệu Pháp</h2>
+            <p class="section-subtitle">Khám phá các dịch vụ spa độc quyền của chúng tôi</p>
+        </div>
+        <div class="treatments-grid">
+            @foreach (var t in Model)
+            {
+                <article class="treatment-card">
+                    @if (!string.IsNullOrEmpty(t.ImageUrl))
+                    {
+                        <div class="treatment-image">
+                            <img src="@t.ImageUrl" alt="@t.Name" />
+                            <div class="treatment-overlay">
+                                <span class="treatment-category">@t.Category</span>
+                            </div>
+                        </div>
+                    }
+                    <div class="treatment-content">
+                        <h3 class="treatment-name">@t.Name</h3>
+                        <p class="treatment-desc">@t.Description</p>
+                        <div class="treatment-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>@t.DurationMinutes phút</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span class="treatment-price">@t.Price.ToString("N0") VNĐ</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Modal Đặt Chỗ (OTP flow) -->
+<div id="reservationModal" class="reservation-modal-overlay" style="display:none;">
+    <div class="reservation-modal-content">
+        <button class="reservation-close-modal" onclick="closeReservationModalSpa()">&times;</button>
+        <div class="reservation-modal-header">
+            <h2><i class="fas fa-spa"></i> Đặt lịch Serenity Spa</h2>
+            <p class="restaurant-name-display">Vui lòng điền thông tin để đặt lịch.</p>
+        </div>
+        <form id="reservationFormSpa" class="reservation-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="spaRestaurantName" name="restaurantName" value="Serenity Spa" />
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="spaCustomerName">Họ và tên <span class="required">*</span></label>
+                    <input type="text" id="spaCustomerName" name="customerName" required placeholder="Nhập họ và tên" />
+                </div>
+                <div class="form-group">
+                    <label for="spaCustomerEmail">Email <span class="required">*</span></label>
+                    <input type="email" id="spaCustomerEmail" name="customerEmail" required placeholder="example@email.com" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="spaCustomerPhone">Số điện thoại <span class="required">*</span></label>
+                    <input type="tel" id="spaCustomerPhone" name="customerPhone" required placeholder="0901234567" />
+                </div>
+                <div class="form-group">
+                    <label for="spaGuestCount">Số người <span class="required">*</span></label>
+                    <input type="number" id="spaGuestCount" name="guestCount" inputmode="numeric" min="1" max="500" step="1" required placeholder="Nhập số người" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="spaReservationDate">Ngày <span class="required">*</span></label>
+                    <input type="date" id="spaReservationDate" name="reservationDate" required />
+                </div>
+                <div class="form-group">
+                    <label for="spaReservationTime">Giờ <span class="required">*</span></label>
+                    <input type="time" id="spaReservationTime" name="reservationTime" required />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="spaTreatment">Loại liệu pháp <span class="required">*</span></label>
+                <select id="spaTreatment" name="itemName" required>
+                    <option value="">-- Chọn loại liệu pháp --</option>
+                    @foreach (var t in Model)
+                    {
+                        <option value="@t.Name" data-price="@t.Price">@t.Name (@t.DurationMinutes phút - @t.Price.ToString("N0") VNĐ)</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="spaPaymentMethod">Phương thức thanh toán</label>
+                    <select id="spaPaymentMethod" name="paymentMethod">
+                        <option value="at_spa">Thanh toán tại Spa</option>
+                        <option value="vnpay">VNPay (trả trước)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="spaTotalPrice">Tổng tiền</label>
+                    <input type="text" id="spaTotalPrice" readonly placeholder="0 VNĐ" />
+                    <input type="hidden" id="spaAmount" name="amount" value="0" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group coupon-section">
+                    <label for="spaDiscountCode" class="section-label">
+                        <i class="fas fa-tag"></i> Mã giảm giá
+                    </label>
+                    <div class="coupon-input-group">
+                        <div class="coupon-input-wrapper">
+                            <i class="fas fa-ticket-alt coupon-input-icon"></i>
+                            <input type="text" id="spaDiscountCode" name="discountCode" class="coupon-input" placeholder="Nhập mã giảm giá của bạn" />
+                        </div>
+                        <div class="coupon-buttons">
+                            <a href="@Url.Action("MyCoupons", "Profile", new { category = "spa", returnUrl = Context.Request.Path + Context.Request.QueryString })" class="btn-coupon-select">
+                                <i class="fas fa-ticket-alt"></i> Chọn mã
+                            </a>
+                            <button type="button" id="applySpaCoupon" class="btn-coupon-apply">
+                                <i class="fas fa-check"></i> Áp dụng
+                            </button>
+                        </div>
+                        <div id="spaCouponMessage" class="coupon-message"></div>
+                    </div>
+                </div>
+                <div class="form-group price-summary-section">
+                    <label class="section-label">
+                        <i class="fas fa-calculator"></i> Chi tiết tính tiền
+                    </label>
+                    <div class="price-summary-card">
+                        <div class="price-row">
+                            <span class="price-label">Tổng tiền:</span>
+                            <span class="price-value" id="spaSubtotalDisplay">0 VNĐ</span>
+                        </div>
+                        <div class="price-row discount-row">
+                            <span class="price-label">Giảm giá:</span>
+                            <span class="price-value discount-amount" id="spaDiscountAmountDisplay">-0 VNĐ</span>
+                        </div>
+                        <div class="price-divider"></div>
+                        <div class="price-row total-row">
+                            <span class="price-label">Thành tiền:</span>
+                            <span class="price-value total-amount" id="spaTotalAmountDisplay">0 VNĐ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="spaSpecialRequests">Ghi chú</label>
+                <textarea id="spaSpecialRequests" name="specialRequests" rows="3" placeholder="Yêu cầu đặc biệt..."></textarea>
+            </div>
+
+            <div class="reservation-form-actions">
+                <button type="button" class="btn-cancel" onclick="closeReservationModalSpa()">Hủy</button>
+                <button type="submit" class="btn-submit-reservation"><i class="fas fa-paper-plane"></i> Gửi yêu cầu</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- OTP Modal -->
+<div id="otpModalSpa" class="reservation-modal-overlay" style="display:none;">
+    <div class="reservation-modal-content">
+        <button class="reservation-close-modal" onclick="closeOtpModalSpa()">&times;</button>
+        <div class="reservation-modal-header">
+            <h2><i class="fas fa-shield-alt"></i> Xác nhận OTP</h2>
+            <p class="restaurant-name-display">Nhập mã OTP đã gửi đến email của bạn</p>
+            <small id="otpPreviewSpa" style="display:none;color:#888;"></small>
+        </div>
+        <form id="otpFormSpa" class="reservation-form">
+            <div class="form-group">
+                <label for="otpCodeSpa">Mã OTP <span class="required">*</span></label>
+                <input type="text" id="otpCodeSpa" inputmode="numeric" maxlength="6" placeholder="Nhập 6 chữ số" required />
+            </div>
+            <div class="reservation-form-actions">
+                <button type="button" class="btn-cancel" onclick="closeOtpModalSpa()">Hủy</button>
+                <button type="submit" id="btnOtpConfirmSpa" class="btn-submit-reservation"><i class="fas fa-check"></i> Xác nhận</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toastSpa" class="toast" style="display:none;"></div>
+
+@section Scripts {
+<script>
+    // Smooth scroll
+    document.querySelector('.hero-scroll')?.addEventListener('click', function() {
+        document.querySelector('.spa-overview-section')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function openReservationModalSpa() {
+        @if (!isLoggedIn)
+        {
+            <text>
+            window.location.href = '/Home/LoginUser?returnUrl=' + encodeURIComponent(window.location.pathname);
+            return;
+            </text>
+        }
+        const el = document.getElementById('reservationModal');
+        el.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('spaReservationDate').setAttribute('min', today);
+        updateSpaPrice();
+    }
+    function closeReservationModalSpa() {
+        document.getElementById('reservationModal').style.display = 'none';
+        document.getElementById('reservationFormSpa').reset();
+        document.body.style.overflow = 'auto';
+    }
+
+    function openOtpModalSpa(token, otpPreview) {
+        const el = document.getElementById('otpModalSpa');
+        el.style.display = 'flex';
+        el.dataset.token = token;
+        const preview = document.getElementById('otpPreviewSpa');
+        if (otpPreview) { preview.textContent = `(Demo OTP: ${otpPreview})`; preview.style.display = 'block'; } else { preview.style.display = 'none'; }
+    }
+    function closeOtpModalSpa() {
+        document.getElementById('otpModalSpa').style.display = 'none';
+        document.getElementById('otpCodeSpa').value = '';
+    }
+
+    function showToastSpa(type, message) {
+        const t = document.getElementById('toastSpa');
+        t.className = 'toast ' + (type || 'info');
+        t.textContent = message;
+        t.style.display = 'block';
+        setTimeout(() => t.style.display = 'none', 3000);
+    }
+
+    async function computeDiscount(code, subtotal){
+        code = (code || '').trim().toUpperCase();
+        if (!code) return 0;
+        try {
+            const res = await fetch('/Promotions/Validate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ category: 'spa', code: code, subtotal: subtotal })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                if (data.success) return data.discount || 0;
+            }
+        } catch {}
+        if (code === 'SPA10') return subtotal * 0.10;
+        if (code === 'SPA20') return subtotal * 0.20;
+        if (code === 'SPA50K') return 50000;
+        return 0;
+    }
+
+    async function updateSpaPrice() {
+        const sel = document.getElementById('spaTreatment');
+        const unit = parseFloat(sel.options[sel.selectedIndex]?.getAttribute('data-price') || '0');
+        const guests = parseInt(document.getElementById('spaGuestCount').value || '1');
+        const subtotal = (isNaN(unit)?0:unit) * (isNaN(guests)?1:guests);
+        const code = document.getElementById('spaDiscountCode').value;
+        const discount = await computeDiscount(code, subtotal);
+        const total = Math.max(0, subtotal - discount);
+
+        document.getElementById('spaAmount').value = total;
+        document.getElementById('spaTotalPrice').value = total.toLocaleString('vi-VN') + ' VNĐ';
+        
+        document.getElementById('spaSubtotalDisplay').textContent = subtotal.toLocaleString('vi-VN') + ' VNĐ';
+        document.getElementById('spaDiscountAmountDisplay').textContent = '-' + discount.toLocaleString('vi-VN') + ' VNĐ';
+        document.getElementById('spaTotalAmountDisplay').textContent = total.toLocaleString('vi-VN') + ' VNĐ';
+    }
+    document.getElementById('spaTreatment').addEventListener('change', updateSpaPrice);
+    document.getElementById('spaGuestCount').addEventListener('input', updateSpaPrice);
+    document.getElementById('spaDiscountCode').addEventListener('input', updateSpaPrice);
+
+    document.getElementById('applySpaCoupon')?.addEventListener('click', async function() {
+        const code = document.getElementById('spaDiscountCode').value.trim();
+        const messageEl = document.getElementById('spaCouponMessage');
+        messageEl.textContent = '';
+        messageEl.className = 'coupon-message';
+
+        if (!code) {
+            messageEl.className = 'coupon-message error';
+            messageEl.textContent = 'Vui lòng nhập mã giảm giá.';
+            return;
+        }
+
+        messageEl.textContent = 'Đang kiểm tra mã...';
+        messageEl.className = 'coupon-message';
+
+        try {
+            const sel = document.getElementById('spaTreatment');
+            const unit = parseFloat(sel.options[sel.selectedIndex]?.getAttribute('data-price') || '0');
+            const guests = parseInt(document.getElementById('spaGuestCount').value || '1');
+            const subtotal = (isNaN(unit)?0:unit) * (isNaN(guests)?1:guests);
+
+            const res = await fetch('/Promotions/Validate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ category: 'spa', code: code, subtotal: subtotal })
+            });
+
+            const data = await res.json();
+            
+            if (data.success) {
+                messageEl.className = 'coupon-message success';
+                messageEl.innerHTML = '<i class="fas fa-check-circle"></i> Mã hợp lệ! Đã áp dụng giảm giá.';
+                await updateSpaPrice();
+            } else {
+                messageEl.className = 'coupon-message error';
+                messageEl.innerHTML = '<i class="fas fa-times-circle"></i> ' + (data.message || 'Mã không hợp lệ.');
+            }
+        } catch (error) {
+            messageEl.className = 'coupon-message error';
+            messageEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> Có lỗi xảy ra. Vui lòng thử lại.';
+        }
+    });
+
+    (function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const couponFromUrl = urlParams.get('coupon');
+        const couponFromStorage = sessionStorage.getItem('selectedCouponCode');
+        const couponCode = couponFromUrl || couponFromStorage;
+        
+        if (couponCode) {
+            const couponInput = document.getElementById('spaDiscountCode');
+            if (couponInput) {
+                couponInput.value = couponCode;
+                sessionStorage.removeItem('selectedCouponCode');
+                setTimeout(() => {
+                    const applyBtn = document.getElementById('applySpaCoupon');
+                    if (applyBtn) {
+                        applyBtn.click();
+                    }
+                }, 300);
+            }
+        }
+    })();
+
+    document.getElementById('reservationFormSpa').addEventListener('submit', function(e){
+        e.preventDefault();
+        const form = e.target;
+        const data = Object.fromEntries(new FormData(form));
+        data.amount = document.getElementById('spaAmount').value;
+        data.discountCode = document.getElementById('spaDiscountCode').value;
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+        const btn = form.querySelector('.btn-submit-reservation');
+        const original = btn.innerHTML; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang gửi...'; btn.disabled = true;
+        fetch('@Url.Action("StartReservation", "Home")', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token },
+            body: JSON.stringify({ ...data, __RequestVerificationToken: token })
+        }).then(r => r.json()).then(res => {
+            if (!res.success) throw new Error(res.message || 'Có lỗi xảy ra.');
+            closeReservationModalSpa();
+            openOtpModalSpa(res.token, res.otpPreview);
+        }).catch(err => showToastSpa('error', err.message)).finally(()=>{ btn.innerHTML = original; btn.disabled=false; });
+    });
+
+    document.getElementById('otpFormSpa').addEventListener('submit', function(e){
+        e.preventDefault();
+        const token = document.getElementById('otpModalSpa').dataset.token;
+        const otp = document.getElementById('otpCodeSpa').value.trim();
+        if (!otp) { showToastSpa('error', 'Vui lòng nhập OTP'); return; }
+        const btn = document.getElementById('btnOtpConfirmSpa');
+        const original = btn.innerHTML; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang xác nhận...'; btn.disabled = true;
+        fetch('@Url.Action("VerifyReservation", "Home")', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value },
+            body: JSON.stringify({ token: token, otp: otp })
+        }).then(r => r.json()).then(res => {
+            if (!res.success) throw new Error(res.message || 'Có lỗi xảy ra.');
+            closeOtpModalSpa();
+            showToastSpa('success', 'Đặt chỗ thành công!');
+        }).catch(err => showToastSpa('error', err.message)).finally(()=>{ btn.innerHTML = original; btn.disabled=false; });
+    });
+</script>
+}

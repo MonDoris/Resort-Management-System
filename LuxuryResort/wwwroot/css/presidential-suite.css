@@ -1,0 +1,789 @@
+﻿/* ======================================================== */
+/* === PRESIDENTIAL SUITE - LUXURY & SOPHISTICATED DESIGN === */
+/* ======================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --presidential-gold: #D4AF37;
+    --presidential-gold-light: #F4E4BC;
+    --presidential-gold-dark: #B8941A;
+    --presidential-black: #0A0A0A;
+    --presidential-charcoal: #1A1A1A;
+    --presidential-gray: #2C2C2C;
+    --presidential-light-gray: #E8E6E0;
+    --presidential-cream: #F5F3ED;
+    --presidential-white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--presidential-charcoal);
+    background: var(--presidential-cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.presidential-suite-page {
+    width: 100%;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 60px;
+}
+
+/* ========== HERO SECTION ========== */
+.presidential-hero {
+    position: relative;
+    height: 100vh;
+    min-height: 800px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    z-index: 1;
+}
+
+.hero-background::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(10, 10, 10, 0.85) 0%,
+        rgba(26, 26, 26, 0.75) 50%,
+        rgba(10, 10, 10, 0.85) 100%
+    );
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(212, 175, 55, 0.03) 2px,
+        rgba(212, 175, 55, 0.03) 4px
+    );
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: var(--presidential-white);
+    max-width: 900px;
+    padding: 0 40px;
+    animation: fadeInUp 1.2s ease;
+}
+
+.hero-badge {
+    display: inline-block;
+    margin-bottom: 30px;
+    padding: 12px 30px;
+    border: 2px solid var(--presidential-gold);
+    background: rgba(212, 175, 55, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.badge-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--presidential-gold);
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.title-line-1 {
+    display: block;
+    background: linear-gradient(135deg, var(--presidential-white) 0%, var(--presidential-gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.title-line-2 {
+    display: block;
+    color: var(--presidential-gold);
+    margin-top: -10px;
+}
+
+.hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--presidential-gold-light);
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+.hero-description {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--presidential-gold);
+    cursor: pointer;
+    animation: bounce 2s infinite;
+}
+
+.hero-scroll-indicator span {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.hero-scroll-indicator i {
+    font-size: 1.2rem;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== SUITE OVERVIEW SECTION ========== */
+.suite-overview {
+    padding: 120px 0;
+    background: var(--presidential-white);
+}
+
+.overview-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.overview-text {
+    padding-right: 40px;
+}
+
+.section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--presidential-charcoal);
+    margin-bottom: 30px;
+    line-height: 1.2;
+}
+
+.section-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    line-height: 1.9;
+    color: var(--presidential-gray);
+    margin-bottom: 50px;
+    font-style: italic;
+}
+
+.overview-stats {
+    display: flex;
+    gap: 60px;
+    padding-top: 40px;
+    border-top: 2px solid var(--presidential-gold);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--presidential-gold);
+    line-height: 1;
+}
+
+.stat-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    color: var(--presidential-gray);
+    margin-top: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.overview-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+}
+
+.overview-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.overview-image:hover img {
+    transform: scale(1.05);
+}
+
+/* ========== LUXURY GALLERY SECTION ========== */
+.luxury-gallery {
+    padding: 120px 0;
+    background: var(--presidential-cream);
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--presidential-gray);
+    font-style: italic;
+    margin-top: 15px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 350px);
+    gap: 30px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.gallery-item-large {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 40px;
+    background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 10, 0.9) 100%);
+    color: var(--presidential-white);
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-overlay h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: var(--presidential-gold);
+}
+
+.gallery-overlay p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* ========== PREMIUM AMENITIES SECTION ========== */
+.premium-amenities {
+    padding: 120px 0;
+    background: var(--presidential-white);
+}
+
+.amenities-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.amenity-card {
+    padding: 50px 40px;
+    background: var(--presidential-cream);
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.amenity-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--presidential-gold-dark) 0%, var(--presidential-gold) 50%, var(--presidential-gold-dark) 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.amenity-card:hover::before {
+    transform: scaleX(1);
+}
+
+.amenity-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--presidential-gold);
+    box-shadow: 0 20px 50px rgba(212, 175, 55, 0.15);
+}
+
+.amenity-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--presidential-gold) 0%, var(--presidential-gold-dark) 100%);
+    border-radius: 50%;
+    color: var(--presidential-white);
+    font-size: 2rem;
+    transition: transform 0.4s ease;
+}
+
+.amenity-card:hover .amenity-icon {
+    transform: rotate(360deg) scale(1.1);
+}
+
+.amenity-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--presidential-charcoal);
+    margin-bottom: 15px;
+}
+
+.amenity-card p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--presidential-gray);
+}
+
+/* ========== EXCLUSIVE FEATURES SECTION ========== */
+.exclusive-features {
+    padding: 120px 0;
+    background: var(--presidential-cream);
+}
+
+.features-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.features-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+}
+
+.features-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.features-list {
+    padding-left: 40px;
+}
+
+.features-items {
+    list-style: none;
+    padding: 0;
+}
+
+.feature-item {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 40px;
+    align-items: flex-start;
+}
+
+.feature-item i {
+    color: var(--presidential-gold);
+    font-size: 1.5rem;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.feature-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--presidential-charcoal);
+    margin-bottom: 8px;
+}
+
+.feature-item p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--presidential-gray);
+}
+
+/* ========== BOOKING CTA SECTION ========== */
+.presidential-booking-cta {
+    padding: 120px 0;
+    background: linear-gradient(135deg, var(--presidential-charcoal) 0%, var(--presidential-black) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.presidential-booking-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(212, 175, 55, 0.03) 2px,
+        rgba(212, 175, 55, 0.03) 4px
+    );
+    pointer-events: none;
+}
+
+.booking-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.booking-text {
+    color: var(--presidential-white);
+}
+
+.cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--presidential-white) 0%, var(--presidential-gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cta-description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.cta-price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 2px solid var(--presidential-gold);
+}
+
+.price-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--presidential-gold);
+    line-height: 1;
+}
+
+.price-currency {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-left: 5px;
+}
+
+.price-period {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-left: 10px;
+}
+
+.booking-action {
+    text-align: center;
+}
+
+.presidential-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 50px;
+    background: linear-gradient(135deg, var(--presidential-gold) 0%, var(--presidential-gold-dark) 100%);
+    color: var(--presidential-black);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 0;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+}
+
+.presidential-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.presidential-btn:hover::before {
+    left: 100%;
+}
+
+.presidential-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 50px rgba(212, 175, 55, 0.5);
+}
+
+.presidential-btn i {
+    transition: transform 0.4s ease;
+}
+
+.presidential-btn:hover i {
+    transform: translateX(5px);
+}
+
+.booking-note {
+    margin-top: 30px;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.booking-note strong {
+    color: var(--presidential-gold);
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 40px;
+    }
+
+    .hero-title {
+        font-size: 5.5rem;
+    }
+
+    .section-heading {
+        font-size: 3rem;
+    }
+
+    .amenities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .overview-content,
+    .features-content,
+    .booking-content {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .overview-text {
+        padding-right: 0;
+    }
+
+    .features-list {
+        padding-left: 0;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .gallery-item-large {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .gallery-item {
+        height: 400px;
+    }
+
+    .amenities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overview-stats {
+        justify-content: space-around;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    .hero-title {
+        font-size: 4rem;
+    }
+
+    .title-line-2 {
+        margin-top: -5px;
+    }
+
+    .hero-subtitle {
+        font-size: 1.4rem;
+    }
+
+    .section-heading {
+        font-size: 2.5rem;
+    }
+
+    .cta-title {
+        font-size: 2.5rem;
+    }
+
+    .price-amount {
+        font-size: 2.5rem;
+    }
+
+    .suite-overview,
+    .luxury-gallery,
+    .premium-amenities,
+    .exclusive-features,
+    .presidential-booking-cta {
+        padding: 80px 0;
+    }
+
+    .presidential-btn {
+        padding: 18px 40px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .section-heading {
+        font-size: 2rem;
+    }
+
+    .overview-stats {
+        flex-direction: column;
+        gap: 30px;
+    }
+}

@@ -1,0 +1,326 @@
+
+:root {
+    --color-primary: #AD8B5A; 
+    --color-dark: #2c3e50; 
+    --color-secondary: #7f8c8d; 
+    --color-background: #f8f9fa; 
+    --color-card-bg: #ffffff; 
+    --color-border: #ecf0f1; 
+    --color-success: #27ae60; 
+    --color-warning: #f39c12;
+    --font-primary: 'Lora', serif;
+    --font-secondary: 'Montserrat', sans-serif;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.07);
+    --border-radius: 12px;
+}
+
+.confirmation-page {
+    background-color: var(--color-background);
+    font-family: var(--font-secondary);
+    color: var(--color-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    min-height: 100vh;
+}
+
+.confirmation-card {
+    margin-block-start: 50px;
+    background-color: var(--color-card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    width: 100%;
+    max-width: 800px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    text-align: center;
+    padding: 40px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.success-icon {
+    width: 70px;
+    height: 70px;
+    background-color: var(--color-success);
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.success-title {
+    font-family: var(--font-primary);
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+}
+
+.success-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-secondary);
+    margin: 0;
+}
+
+.card-body {
+    padding: 40px;
+}
+
+.booking-code {
+    background-color: var(--color-background);
+    border: 1px dashed var(--color-primary);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .booking-code span {
+        display: block;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        color: var(--color-secondary);
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+    }
+
+    .booking-code strong {
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--color-primary);
+        letter-spacing: 2px;
+    }
+
+.confirmation-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.detail-section h4 {
+    font-family: var(--font-primary);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 8px;
+    display: inline-block;
+}
+
+.detail-section p {
+    margin: 0 0 10px 0;
+    line-height: 1.6;
+    color: var(--color-secondary);
+}
+
+    .detail-section p strong {
+        color: var(--color-dark);
+    }
+
+.detail-section a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: letter-spacing 0.3s ease;
+}
+
+    .detail-section a:hover {
+        letter-spacing: 0.5px;
+    }
+
+.cost-summary {
+    margin-bottom: 30px;
+}
+
+    .cost-summary h4 {
+        font-family: var(--font-primary);
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+
+.cost-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+    .cost-line:last-child {
+        border-bottom: none;
+    }
+
+    .cost-line .total-amount {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--color-primary);
+    }
+
+.status-tag {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    color: white;
+    font-size: 0.9rem;
+}
+
+    .status-tag.status-confirmed,
+    .status-tag.status-completed {
+        background-color: var(--color-success);
+    }
+
+    .status-tag.status-awaiting_admin {
+        background-color: var(--color-warning);
+    }
+
+    .status-tag.status-cancelled {
+        background-color: #e74c3c;
+    }
+
+.status-notice {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-size: 1rem;
+}
+
+    .status-notice i {
+        font-size: 1.2rem;
+        margin-right: 15px;
+    }
+
+.notice-awaiting {
+    background-color: #fff8e1;
+    color: #f39c12;
+    border: 1px solid #f39c12;
+}
+
+.notice-confirmed {
+    background-color: #e8f5e9;
+    color: #27ae60;
+    border: 1px solid #27ae60;
+}
+
+.card-footer {
+    background-color: var(--color-background);
+    padding: 30px;
+    text-align: center;
+}
+
+    .card-footer form {
+        margin-bottom: 20px;
+    }
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-secondary);
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+    .btn-primary:hover {
+        background-color: #937142; 
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+.btn-secondary {
+    background-color: var(--color-card-bg);
+    color: var(--color-dark);
+    border: 1px solid var(--color-border);
+}
+
+    .btn-secondary:hover {
+        background-color: #ecf0f1;
+        border-color: #bdc3c7;
+    }
+
+@media (max-width: 768px) {
+    .confirmation-page {
+        padding: 20px 10px;
+    }
+
+    .confirmation-details {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .card-body, .card-header {
+        padding: 25px;
+    }
+
+    .success-title {
+        font-size: 1.8rem;
+    }
+
+    .booking-code strong {
+        font-size: 1.5rem;
+    }
+}
+
+.map-section {
+    margin-top: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+    .map-section h4 {
+        font-family: var(--font-primary);
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+
+.map-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+    .map-container iframe {
+        width: 100%;
+        height: 350px; 
+        border: none;
+    }
+
+.cost-summary {
+    margin-bottom: 30px;
+}
+
+.confirmation-details {
+    margin-bottom: 0; 
+    padding-bottom: 0;
+    border-bottom: none;
+}

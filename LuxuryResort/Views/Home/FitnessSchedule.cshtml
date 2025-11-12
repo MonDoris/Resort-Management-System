@@ -1,0 +1,334 @@
+@{
+    ViewData["Title"] = "Fitness Center";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/fitness-center.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+}
+
+<main class="fitness-center-page">
+    <!-- Hero Section với Video Background -->
+    <section class="fitness-hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="~/lib/FitnessCenter.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-dumbbell"></i>
+                <span>Premium Fitness Experience</span>
+            </div>
+            <h1 class="hero-title">Fitness Center</h1>
+            <p class="hero-subtitle">Duy trì sức khỏe và thể chất của bạn tại không gian tập luyện đẳng cấp</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Mở cửa</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">m²</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Thiết bị</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Khám phá</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="fitness-overview">
+        <div class="container">
+            <div class="overview-content">
+                <div class="overview-text">
+                    <h2 class="section-title">Không Gian Tập Luyện Đẳng Cấp</h2>
+                    <p class="section-lead">
+                        Fitness Center của chúng tôi được trang bị hệ thống máy móc hiện đại nhất từ Technogym, 
+                        được đặt trong không gian rộng rãi với tầm nhìn ra vườn nhiệt đới. Tại đây, bạn có thể 
+                        duy trì thói quen luyện tập của mình bất cứ lúc nào với sự hỗ trợ của đội ngũ huấn luyện viên 
+                        chuyên nghiệp.
+                    </p>
+                    <div class="overview-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Hệ thống máy Technogym cao cấp</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Không gian rộng rãi với view vườn nhiệt đới</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Huấn luyện viên cá nhân theo yêu cầu</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Các lớp học nhóm đa dạng hàng ngày</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="overview-image">
+                    <img src="~/lib/fitness.png" alt="Fitness Center">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipment Section -->
+    <section class="equipment-section">
+        <div class="container">
+            <h2 class="section-title">Trang Thiết Bị Hiện Đại</h2>
+            <div class="equipment-grid">
+                <div class="equipment-card">
+                    <div class="equipment-icon">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <h3>Cardio Equipment</h3>
+                    <p>Máy chạy bộ, xe đạp tập, máy leo cầu thang và máy rowing</p>
+                </div>
+                <div class="equipment-card">
+                    <div class="equipment-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Strength Training</h3>
+                    <p>Máy tập tạ, tạ tự do, bench press và squat rack</p>
+                </div>
+                <div class="equipment-card">
+                    <div class="equipment-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Functional Training</h3>
+                    <p>Khu vực tập functional với TRX, kettlebells và battle ropes</p>
+                </div>
+                <div class="equipment-card">
+                    <div class="equipment-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>Group Classes</h3>
+                    <p>Phòng tập nhóm rộng rãi với sàn gỗ và gương</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Schedule Section -->
+    <section class="schedule-section">
+        <div class="container">
+            <div class="schedule-header">
+                <h2 class="section-title">Lịch Tập Hàng Tuần</h2>
+                <p class="section-subtitle">Các lớp Yoga, Zumba, HIIT, và Pilates diễn ra hàng ngày</p>
+                <p class="schedule-note">
+                    <i class="fas fa-info-circle"></i>
+                    Đăng ký tại quầy Fitness hoặc gọi lễ tân để đặt chỗ
+                </p>
+            </div>
+            
+            <div class="schedule-wrapper">
+                <div class="schedule-card">
+                    <div class="schedule-header-card">
+                        <h3>Tuần này</h3>
+                        <span class="update-badge">Cập nhật mỗi thứ 2</span>
+                    </div>
+                    
+                    <div class="schedule-grid">
+                        @{
+                            var days = new[] { "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ Nhật" };
+                            var dayAbbr = new[] { "T2", "T3", "T4", "T5", "T6", "T7", "CN" };
+                            
+                            for (int i = 0; i < 7; i++)
+                            {
+                                <div class="day-column">
+                                    <div class="day-header">
+                                        <div class="day-name">@dayAbbr[i]</div>
+                                        <div class="day-full">@days[i]</div>
+                                    </div>
+                                    
+                                    <div class="class-item yoga">
+                                        <div class="class-time">06:30</div>
+                                        <div class="class-name">
+                                            <span class="class-dot yoga"></span>
+                                            <span>Yoga Sunrise</span>
+                                        </div>
+                                        <div class="class-instructor">Instructor: Nam</div>
+                                    </div>
+                                    
+                                    <div class="class-item pilates">
+                                        <div class="class-time">09:00</div>
+                                        <div class="class-name">
+                                            <span class="class-dot pilates"></span>
+                                            <span>Pilates</span>
+                                        </div>
+                                        <div class="class-instructor">Instructor: Lan</div>
+                                    </div>
+                                    
+                                    <div class="class-item zumba">
+                                        <div class="class-time">15:00</div>
+                                        <div class="class-name">
+                                            <span class="class-dot zumba"></span>
+                                            <span>Zumba</span>
+                                        </div>
+                                        <div class="class-instructor">Instructor: Mai</div>
+                                    </div>
+                                    
+                                    <div class="class-item hiit">
+                                        <div class="class-time">18:00</div>
+                                        <div class="class-name">
+                                            <span class="class-dot hiit"></span>
+                                            <span>HIIT 35'</span>
+                                        </div>
+                                        <div class="class-instructor">Instructor: Hùng</div>
+                                    </div>
+                                    
+                                    @if (i == 6) // Chủ nhật thêm Yoga buổi chiều
+                                    {
+                                        <div class="class-item yoga">
+                                            <div class="class-time">19:30</div>
+                                            <div class="class-name">
+                                                <span class="class-dot yoga"></span>
+                                                <span>Yoga Evening</span>
+                                            </div>
+                                            <div class="class-instructor">Instructor: Nam</div>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        }
+                    </div>
+                    
+                    <div class="schedule-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot yoga"></span>
+                            <span>Yoga</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot zumba"></span>
+                            <span>Zumba</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot hiit"></span>
+                            <span>HIIT</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot pilates"></span>
+                            <span>Pilates</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Training Section -->
+    <section class="personal-training">
+        <div class="container">
+            <div class="pt-content">
+                <div class="pt-image">
+                    <img src="~/lib/HLV.png" alt="Personal Trainer">
+                </div>
+                <div class="pt-info">
+                    <h2 class="section-title">Huấn Luyện Viên Cá Nhân</h2>
+                    <p class="section-lead">
+                        Đạt được mục tiêu fitness của bạn nhanh hơn với sự hướng dẫn chuyên nghiệp 
+                        từ đội ngũ huấn luyện viên được chứng nhận. Chúng tôi sẽ thiết kế chương trình 
+                        tập luyện phù hợp với nhu cầu và khả năng của bạn.
+                    </p>
+                    <div class="pt-benefits">
+                        <div class="benefit-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h4>Chương trình cá nhân hóa</h4>
+                                <p>Được thiết kế riêng cho mục tiêu của bạn</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-user-check"></i>
+                            <div>
+                                <h4>Huấn luyện viên chứng nhận</h4>
+                                <p>Đội ngũ giàu kinh nghiệm và chuyên nghiệp</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-calendar-check"></i>
+                            <div>
+                                <h4>Linh hoạt về thời gian</h4>
+                                <p>Đặt lịch theo thời gian phù hợp với bạn</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="pt-cta-btn">
+                        <span>Liên hệ đặt lịch</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="fitness-contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title">Liên Hệ Fitness Center</h2>
+                <p class="section-subtitle">Đặt lịch tập hoặc tư vấn về chương trình fitness</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Hotline</h4>
+                            <p>+84 123 456 789</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Giờ mở cửa</h4>
+                            <p>24/7 - Mở cửa cả ngày</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Vị trí</h4>
+                            <p>Tầng 1 - Resort Main Building</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script>
+        // Smooth scroll
+        document.querySelector('.hero-scroll')?.addEventListener('click', function() {
+            document.querySelector('.fitness-overview')?.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Animate on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.equipment-card, .class-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+}

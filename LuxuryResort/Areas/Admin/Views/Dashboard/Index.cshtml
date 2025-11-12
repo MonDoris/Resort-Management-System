@@ -1,0 +1,196 @@
+﻿@model LuxuryResort.Areas.Admin.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <style>
+        body .admin-wrapper{background:#f6f8fb}
+        .dashboard-header{background:#ffffff;border:1px solid #edf0f4;padding:22px;border-radius:14px;margin-bottom:18px;color:#102a43}
+        .dashboard-header h1{margin:0;font-weight:800;letter-spacing:.3px}
+        .dashboard-header .subtitle{margin:.2rem 0 0;color:#627d98}
+
+        .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+        .stat-card{display:flex;gap:14px;align-items:center;background:#ffffff;border:1px solid #edf0f4;border-radius:12px;padding:16px;color:#102a43}
+        .stat-icon-wrapper{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#f3f7ff}
+        .stat-icon-wrapper i{font-size:18px;color:#3a7afe}
+        .stat-title{display:block;color:#627d98;font-size:.9rem}
+        .stat-value{display:block;font-weight:800;font-size:1.15rem}
+
+        .dashboard-main-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
+        .dashboard-panel{background:#ffffff;border:1px solid #edf0f4;border-radius:14px;overflow:hidden}
+        .panel-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #edf0f4;color:#102a43}
+        .panel-header h3{margin:0;font-weight:700}
+        .panel-header a{color:#b7791f;text-decoration:none;font-weight:600}
+        .panel-body{padding:14px}
+        .data-table{width:100%;border-collapse:collapse;color:#102a43}
+        .data-table th,.data-table td{padding:10px;border-bottom:1px solid #edf0f4;text-align:left}
+        .status-badge{padding:4px 8px;border-radius:999px;font-size:.8rem}
+        .status-confirmed{background:#e6fffa;color:#2c7a7b}
+        .status-pending{background:#fffaf0;color:#b7791f}
+        .status-completed{background:#ebf8ff;color:#2b6cb0}
+        .status-cancelled{background:#fff5f5;color:#c53030}
+        .room-status-list{list-style:none;margin:0;padding:0;color:#102a43}
+        .room-status-list li{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #edf0f4}
+        .status-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
+        .status-dot.Available{background:#38a169}
+        .status-dot.Occupied{background:#dd6b20}
+        .status-dot.Maintenance{background:#e53e3e}
+    </style>
+}
+
+<div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Tổng quan hoạt động kinh doanh ngày hôm nay, @DateTime.Now.ToString("dd/MM/yyyy").</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon-wrapper" style="background-color: #eaf5ff;"><i class="fas fa-dollar-sign" style="color: #3498db;"></i></div>
+        <div class="stat-info">
+            <span class="stat-title">Doanh thu hôm nay</span>
+            <span class="stat-value">@Model.TodaysRevenue.ToString("N0")₫</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon-wrapper" style="background-color: #e8f7f0;"><i class="fas fa-calendar-plus" style="color: #2ecc71;"></i></div>
+        <div class="stat-info">
+            <span class="stat-title">Đặt phòng mới</span>
+            <span class="stat-value">@Model.NewBookingsCount</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon-wrapper" style="background-color: #fff8e7;"><i class="fas fa-plane-departure" style="color: #f39c12;"></i></div>
+        <div class="stat-info">
+            <span class="stat-title">Khách check-in</span>
+            <span class="stat-value">@Model.CheckInsCount</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon-wrapper" style="background-color: #fdeeee;"><i class="fas fa-plane-arrival" style="color: #e74c3c;"></i></div>
+        <div class="stat-info">
+            <span class="stat-title">Khách check-out</span>
+            <span class="stat-value">@Model.CheckOutsCount</span>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-main-grid">
+    <div class="main-column">
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <h3>Đặt phòng gần đây</h3>
+                <a href="#">Xem tất cả</a>
+            </div>
+            <div class="panel-body">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Khách hàng</th>
+                            <th>Hạng phòng</th>
+                            <th>Ngày nhận phòng</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var booking in Model.RecentBookings)
+                        {
+                            <tr>
+                                <td>@booking.GuestName</td>
+                                <td>@booking.RoomType</td>
+                                <td>@booking.CheckInDate.ToString("dd/MM/yyyy")</td>
+                                <td><span class="status-badge status-@booking.Status.ToLower()">@booking.Status</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <h3>Doanh thu 7 ngày gần nhất</h3>
+            </div>
+            <div class="panel-body">
+                <canvas id="revenueBar" style="height:220px; max-height:220px; width:100%"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-column">
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <h3>Tình trạng phòng</h3>
+            </div>
+            <div class="panel-body">
+                <ul class="room-status-list">
+                    @foreach (var status in Model.RoomStatusCounts)
+                    {
+                        <li>
+                            <span class="status-dot @status.Key.Replace(" & ", "").ToLower()"></span>
+                            <span>@status.Key</span>
+                            <span class="status-count">@status.Value</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <h3>Đặt phòng theo trạng thái</h3>
+            </div>
+            <div class="panel-body">
+                <canvas id="statusPie" style="height:220px; max-height:220px; width:100%"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const statusLabels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.BookingsByStatus.Keys));
+        const statusData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.BookingsByStatus.Values));
+        const ctxPie = document.getElementById('statusPie').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'pie',
+            data: {
+                labels: statusLabels,
+                datasets: [{
+                    data: statusData,
+                    backgroundColor: ['#2ecc71', '#f1c40f', '#e74c3c', '#3498db', '#9b59b6']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        const barLabels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Last7DaysLabels));
+        const barData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Last7DaysRevenue));
+        const ctxBar = document.getElementById('revenueBar').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: barLabels,
+                datasets: [{
+                    label: 'Doanh thu (₫)',
+                    data: barData,
+                    backgroundColor: '#3498db'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+}

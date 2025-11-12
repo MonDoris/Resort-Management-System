@@ -1,0 +1,236 @@
+@model LuxuryResort.Models.ForgotPasswordViewModel
+@{
+    ViewData["Title"] = "Quên mật khẩu - Manchester Luxury Resort";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. Thiết lập Nền và Căn giữa */
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Căn giữa chiều dọc */
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* Ẩn header và footer của layout chính */
+        .main-header, .main-footer {
+            display: none;
+        }
+
+        .main-content {
+            padding-top: 0;
+        }
+
+        /* 2. [QUÝ TỘC] Thiết kế Hộp Form */
+        .login-box {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(10, 10, 10, 0.85); /* Tăng độ tối 1 chút */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 3rem;
+            border-radius: 12px;
+            /* Viền màu vàng cổ */
+            border: 1px solid rgba(201, 168, 106, 0.3); /* #C9A86A với độ mờ */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); /* Đổ bóng sâu hơn */
+            text-align: center;
+        }
+
+        /* 3. [QUÝ TỘC] Logo và Tiêu đề */
+        .logo-container .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #C9A86A; /* Màu vàng cổ */
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .login-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #C9A86A; /* Màu vàng cổ */
+            margin-bottom: 0.5rem;
+        }
+
+        .login-box .subtitle {
+            font-size: 1rem;
+            font-weight: 300;
+            color: #ccc;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 4. [QUÝ TỘC] Form Inputs và Labels */
+        form {
+            text-align: left;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+            .input-group label {
+                display: block;
+                margin-bottom: 0.75rem; /* Tăng khoảng cách 1 chút */
+                font-size: 0.8rem; /* Thu nhỏ label */
+                color: #ddd;
+                text-transform: uppercase; /* VIẾT HOA */
+                letter-spacing: 1.5px; /* Giãn cách chữ */
+            }
+
+            .input-group .form-control {
+                width: 100%;
+                padding: 0.85rem 1rem;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid #555;
+                border-radius: 6px;
+                color: #fff;
+                font-size: 1rem;
+                font-family: 'Montserrat', sans-serif;
+                transition: border-color 0.3s, box-shadow 0.3s;
+            }
+
+                .input-group .form-control:focus {
+                    background: rgba(255, 255, 255, 0.1);
+                    border-color: #C9A86A; /* Viền vàng cổ khi focus */
+                    box-shadow: 0 0 10px rgba(201, 168, 106, 0.3); /* Hào quang */
+                    outline: none;
+                }
+
+                .input-group .form-control::placeholder {
+                    color: #888;
+                    font-weight: 300;
+                }
+
+        /* 5. [QUÝ TỘC] Nút Gửi */
+        .login-button {
+            width: 100%;
+            padding: 0.85rem;
+            border-radius: 6px;
+            /* Nút "rỗng" với viền vàng */
+            background-color: transparent;
+            border: 2px solid #C9A86A;
+            color: #C9A86A; /* Chữ màu vàng */
+
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+            margin-top: 1rem;
+            text-transform: uppercase; /* VIẾT HOA */
+            letter-spacing: 1px; /* Giãn cách chữ */
+        }
+
+            .login-button:hover {
+                /* Khi hover, nút đầy lên */
+                background-color: #C9A86A;
+                color: #1a1a1a; /* Chữ màu tối */
+                box-shadow: 0 4px 15px rgba(201, 168, 106, 0.4);
+            }
+
+        .text-danger {
+            font-size: 0.85rem;
+            padding-top: 5px;
+        }
+
+        /* 6. [QUÝ TỘC] Link Đăng nhập */
+        .register-link {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+            .register-link a {
+                color: #C9A86A; /* Màu vàng cổ */
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                .register-link a:hover {
+                    text-decoration: underline;
+                }
+
+        /* 7. Style cho thông báo TempData (Giữ nguyên nhưng dùng màu mới) */
+        .alert-success-custom, .alert-danger-custom {
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid;
+        }
+
+        .alert-success-custom {
+            background: rgba(40, 167, 69, 0.7);
+            border-color: rgba(40, 167, 69, 1);
+        }
+
+        .alert-danger-custom {
+            background: rgba(220, 53, 69, 0.7);
+            border-color: rgba(220, 53, 69, 1);
+        }
+
+    </style>
+}
+
+<div class="login-box">
+    <div class="logo-container">
+        <h1 class="logo-text">Manchester Luxury</h1>
+    </div>
+
+    <h2>Quên mật khẩu</h2>
+    <p class="subtitle">Nhập email để nhận mã OTP đặt lại mật khẩu</p>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert-success-custom">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert-danger-custom">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <form asp-action="Index" method="post">
+        <div class="input-group">
+            <label asp-for="Email">Email đăng ký tài khoản</label>
+            <input asp-for="Email" class="form-control" autocomplete="email" aria-required="true" placeholder="Nhập email của bạn" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <button type="submit" class="login-button">Gửi mã OTP</button>
+    </form>
+
+    <div class="register-link">
+        <p>Nhớ mật khẩu? <a asp-action="LoginUser" asp-controller="Home">Đăng nhập ngay</a></p>
+    </div>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,117 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using LuxuryResort.Areas.Identity.Data
+@inject SignInManager<LuxuryResortUser> SignInManager
+@{
+    ViewData["Title"] = "Ưu Đãi Đặc Biệt";
+    var isLoggedIn = SignInManager.IsSignedIn(User);
+    var currentPath = Context.Request.Path;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/offers.css" asp-append-version="true" />
+}
+
+<section class="page-hero" style="background-image: url('https://images.pexels.com/photos/1078981/pexels-photo-1078981.jpeg');">
+    <div class="hero-overlay">
+        <h1 class="hero-title">Ưu Đãi Độc Quyền</h1>
+        <p class="hero-subtitle">Những gói nghỉ dưỡng được thiết kế dành riêng cho bạn</p>
+    </div>
+</section>
+
+<main class="offers-page">
+    <section class="offer-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-preheading">Ưu Đãi Chào Mừng</span>
+
+                <h2 class="section-heading">Dành Cho Khách Hàng Mới</h2>
+                <p class="section-description">Chào mừng bạn đến với Manchester Luxury Resort! Hãy để chúng tôi làm kỳ nghỉ đầu tiên của bạn trở nên thật đặc biệt.</p>
+            </div>
+
+            <div class="offer-grid">
+                <div class="offer-card">
+                    <figure class="offer-image">
+                        <img src="https://images.pexels.com/photos/2096983/pexels-photo-2096983.jpeg" alt="Ưu đãi đặt phòng sớm">
+                        <span class="offer-tag">Đặt Sớm Giảm Giá</span>
+                    </figure>
+                    <div class="offer-content">
+                        <h3>Early Bird Special - Giảm 25%</h3>
+                        <p>Lên kế hoạch cho kỳ nghỉ của bạn trước 30 ngày và nhận ngay ưu đãi giảm 25% trên giá phòng tốt nhất.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Áp dụng cho mọi hạng phòng.</li>
+                            <li><i class="fas fa-check-circle"></i> Bao gồm bữa sáng tự chọn.</li>
+                        </ul>
+                        <a href="/Home/Rooms" class="btn-primary-outline">Xem Chi Tiết</a>
+                    </div>
+                </div>
+
+                <div class="offer-card">
+                    <figure class="offer-image">
+                        <img src="https://images.pexels.com/photos/1458457/pexels-photo-1458457.jpeg" alt="Ở dài hơn, tiết kiệm hơn">
+                        <span class="offer-tag">Kỳ Nghỉ Dài Hơn</span>
+                    </figure>
+                    <div class="offer-content">
+                        <h3>Stay Longer, Save More</h3>
+                        <p>Kéo dài thêm kỳ nghỉ của bạn! Nhận miễn phí đêm thứ 4 khi đặt phòng 3 đêm liên tiếp tại resort của chúng tôi.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Ở 4 đêm, trả tiền 3 đêm.</li>
+                            <li><i class="fas fa-check-circle"></i> Miễn phí đưa đón sân bay.</li>
+                        </ul>
+                        <a href="/Home/Rooms" class="btn-primary-outline">Đặt Ngay</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="offer-section loyalty-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-heading">Tri Ân Khách Hàng Thân Thiết</h2>
+                <p class="section-description">Cảm ơn bạn đã luôn lựa chọn Manchester Luxury Resort. Chúng tôi hân hạnh mang đến những đặc quyền riêng cho thành viên.</p>
+            </div>
+
+            <div class="offer-grid">
+                <div class="offer-card">
+                    <figure class="offer-image">
+                        <img src="~/lib/UD.png" alt="Ưu đãi thành viên">
+                        <span class="offer-tag">Thành Viên MLR</span>
+                    </figure>
+                    <div class="offer-content">
+                        <h3>Member Exclusive Rate</h3>
+                        <p>Thành viên của Manchester Luxury Resort luôn được hưởng mức giá tốt nhất, giảm thêm 10% trên tất cả các chương trình khuyến mãi khác.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Giảm giá độc quyền 10%.</li>
+                            <li><i class="fas fa-check-circle"></i> Miễn phí nâng hạng phòng (tùy tình trạng).</li>
+                        </ul>
+                        @if (isLoggedIn)
+                        {
+                            <a href="/Home/Rooms" class="btn-primary-outline">Đặt Phòng Ngay</a>
+                        }
+                        else
+                        {
+                            <a href="/Home/LoginUser?returnUrl=@Uri.EscapeDataString("/Home/Rooms")" class="btn-primary-outline">Đăng Nhập & Đặt Phòng</a>
+                        }
+                    </div>
+                </div>
+
+                <div class="offer-card">
+                    <figure class="offer-image">
+                        <img src="https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg" alt="Gói spa thư giãn">
+                        <span class="offer-tag">Thư Giãn & Tái Tạo</span>
+                    </figure>
+                    <div class="offer-content">
+                        <h3>Spa Retreat Package</h3>
+                        <p>Dành riêng cho khách hàng thân thiết, gói nghỉ dưỡng bao gồm 01 liệu trình spa 60 phút miễn phí cho mỗi đêm nghỉ.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Miễn phí 01 liệu trình spa/đêm.</li>
+                            <li><i class="fas fa-check-circle"></i> Giảm 20% cho các dịch vụ spa khác.</li>
+                        </ul>
+                        <a href="/Home/Spa" class="btn-primary-outline">Khám Phá</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

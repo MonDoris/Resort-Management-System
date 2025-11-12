@@ -1,0 +1,431 @@
+@model LuxuryResort.Models.MenuViewModel
+@using Microsoft.AspNetCore.Identity
+@using LuxuryResort.Areas.Identity.Data
+@inject SignInManager<LuxuryResortUser> SignInManager
+@{
+    ViewData["Title"] = $"Thực Đơn - {Model.RestaurantName}";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var isLoggedIn = SignInManager.IsSignedIn(User);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/menu.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+}
+
+<section class="menu-hero" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('@Model.RestaurantImage');">
+    <div class="hero-overlay-menu">
+        <div class="container">
+            <h1 class="restaurant-name-menu">@Model.RestaurantName</h1>
+            <p class="restaurant-type-menu">@Model.RestaurantType</p>
+            @if (!string.IsNullOrEmpty(Model.RestaurantDescription))
+            {
+                <p class="restaurant-desc-menu">@Model.RestaurantDescription</p>
+            }
+            @if (isLoggedIn)
+            {
+                <button class="btn-reservation-hero" onclick="openReservationModal('@Model.RestaurantName', '')">
+                    <i class="fas fa-calendar-check"></i> Đặt chỗ nhà hàng
+                </button>
+            }
+            else
+            {
+                <a href="/Home/LoginUser?returnUrl=@Context.Request.Path" class="btn-reservation-hero" style="text-decoration:none; display:inline-block;">
+                    <i class="fas fa-calendar-check"></i> Đặt chỗ nhà hàng
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<main class="menu-page">
+    <div class="container">
+        @* Phần Đặc Biệt Trong Tuần *@
+        @if (Model.WeeklySpecials != null && Model.WeeklySpecials.Any())
+        {
+            <section class="weekly-specials-section">
+                <div class="specials-header">
+                    <h2 class="specials-title">
+                        <i class="fas fa-star"></i> Đặc Biệt Trong Tuần
+                    </h2>
+                    <p class="specials-subtitle">Những món ngon và đặc biệt của chúng tôi trong tuần này</p>
+                </div>
+                <div class="specials-grid">
+                    @foreach (var special in Model.WeeklySpecials)
+                    {
+                        <div class="special-item-card">
+                            @if (!string.IsNullOrEmpty(special.ImageUrl))
+                            {
+                                <div class="special-item-image">
+                                    <img src="@special.ImageUrl" alt="@special.Name" />
+                                    <div class="special-badge">
+                                        <i class="fas fa-star"></i> ĐẶC BIỆT
+                                    </div>
+                                </div>
+                            }
+                            <div class="special-item-content">
+                                <h3 class="special-item-name">@special.Name</h3>
+                                <p class="special-item-description">@special.Description</p>
+                                <div class="special-item-price">
+                                    @special.Price.ToString("N0") <span class="currency">VNĐ</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+
+        @* Các Danh Mục Món Ăn *@
+        @foreach (var category in Model.Categories)
+        {
+            <section class="menu-category-section">
+                <div class="category-header">
+                    <h2 class="category-title">
+                        @if (!string.IsNullOrEmpty(category.Icon))
+                        {
+                            <i class="@category.Icon"></i>
+                        }
+                        @category.Name
+                    </h2>
+                </div>
+                <div class="menu-items-grid">
+                    @foreach (var item in category.Items)
+                    {
+                        <div class="menu-item-card">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <div class="menu-item-image">
+                                    <img src="@item.ImageUrl" alt="@item.Name" />
+                                    @if (item.IsSpecial)
+                                    {
+                                        <div class="item-special-badge">
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            <div class="menu-item-content">
+                                <h3 class="menu-item-name">@item.Name</h3>
+                                <p class="menu-item-description">@item.Description</p>
+                                <div class="menu-item-price">
+                                    @item.Price.ToString("N0") <span class="currency">VNĐ</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+</main>
+
+<partial name="_Footer" />
+
+<!-- Modal Đặt Chỗ -->
+<div id="reservationModal" class="reservation-modal-overlay">
+    <div class="reservation-modal-content">
+        <button class="reservation-close-modal" onclick="closeReservationModal()">&times;</button>
+        <div class="reservation-modal-header">
+            <h2><i class="fas fa-utensils"></i> Đặt chỗ nhà hàng</h2>
+            <p class="restaurant-name-display" id="restaurantNameDisplay"></p>
+        </div>
+        <form id="reservationForm" class="reservation-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="restaurantName" name="restaurantName" />
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="customerName">Họ và tên <span class="required">*</span></label>
+                    <input type="text" id="customerName" name="customerName" required placeholder="Nhập họ và tên" />
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email <span class="required">*</span></label>
+                    <input type="email" id="customerEmail" name="customerEmail" required placeholder="example@email.com" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="customerPhone">Số điện thoại <span class="required">*</span></label>
+                    <input type="tel" id="customerPhone" name="customerPhone" required placeholder="0901234567" />
+                </div>
+                <div class="form-group">
+                    <label for="guestCount">Số người <span class="required">*</span></label>
+                    <input type="number" id="guestCount" name="guestCount" inputmode="numeric" min="1" max="500" step="1" required placeholder="Nhập số người" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="reservationDate">Ngày đặt <span class="required">*</span></label>
+                    <input type="date" id="reservationDate" name="reservationDate" required min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="form-group">
+                    <label for="reservationTime">Giờ đặt <span class="required">*</span></label>
+                    <input type="time" id="reservationTime" name="reservationTime" required />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="partyType">Loại tiệc (tùy chọn)</label>
+                <select id="partyType" name="partyType">
+                    <option value="">-- Chọn loại tiệc --</option>
+                    <option value="Gia đình">Tiệc gia đình</option>
+                    <option value="Sinh nhật">Tiệc sinh nhật</option>
+                    <option value="Đám cưới">Tiệc đám cưới</option>
+                    <option value="Công ty">Tiệc công ty</option>
+                    <option value="Kỷ niệm">Kỷ niệm</option>
+                    <option value="Khác">Khác</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="specialRequests">Ghi chú đặc biệt (tùy chọn)</label>
+                <textarea id="specialRequests" name="specialRequests" rows="3" placeholder="Yêu cầu đặc biệt, dịp kỷ niệm, yêu cầu chỗ ngồi..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="restaurantDiscountCode">Mã giảm giá (tùy chọn)</label>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input type="text" id="restaurantDiscountCode" name="discountCode" placeholder="Nhập mã hoặc chọn từ danh sách" style="flex:1;" />
+                    <a href="@Url.Action("MyCoupons", "Profile", new { category = "restaurant", returnUrl = Context.Request.Path + Context.Request.QueryString })" class="btn-submit-reservation" style="padding:10px 14px; background:#6366f1; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                        <i class="fas fa-ticket-alt"></i> Chọn mã
+                    </a>
+                    <button type="button" id="btnValidateRestaurantCoupon" class="btn-submit-reservation" style="padding:10px 14px;">
+                        Kiểm tra
+                    </button>
+                </div>
+                <div id="restaurantCouponMsg" style="margin-top:6px; font-size:.9rem;"></div>
+            </div>
+
+
+            <div class="reservation-form-actions">
+                <button type="button" class="btn-cancel" onclick="closeReservationModal()">Hủy</button>
+                <button type="submit" class="btn-submit-reservation">
+                    <i class="fas fa-check"></i> Xác nhận đặt chỗ
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- OTP Modal -->
+<div id="otpModal" class="reservation-modal-overlay" style="display:none;">
+    <div class="reservation-modal-content">
+        <button class="reservation-close-modal" onclick="closeOtpModal()">&times;</button>
+        <div class="reservation-modal-header">
+            <h2><i class="fas fa-shield-alt"></i> Xác nhận OTP</h2>
+            <p class="restaurant-name-display">Nhập mã OTP đã gửi đến email/SMS của bạn</p>
+            <small id="otpPreview" style="display:none;color:#888;">(Demo OTP: <span></span>)</small>
+        </div>
+        <form id="otpForm" class="reservation-form">
+            <div class="form-group">
+                <label for="otpCode">Mã OTP <span class="required">*</span></label>
+                <input type="text" id="otpCode" name="otpCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Nhập 6 chữ số" required />
+            </div>
+            <div class="reservation-form-actions">
+                <button type="button" class="btn-cancel" onclick="closeOtpModal()">Hủy</button>
+                <button type="submit" id="btnOtpConfirm" class="btn-submit-reservation"><i class="fas fa-check"></i> Xác nhận</button>
+            </div>
+        </form>
+    </div>
+    
+</div>
+
+<!-- Success Modal -->
+<div id="successModal" class="reservation-modal-overlay" style="display:none;">
+    <div class="reservation-modal-content">
+        <button class="reservation-close-modal" onclick="closeSuccessModal()">&times;</button>
+        <div class="reservation-modal-header">
+            <h2><i class="fas fa-check-circle" style="color:#2ecc71;"></i> Đặt chỗ thành công</h2>
+            <p class="restaurant-name-display">Chúng tôi sẽ liên hệ với bạn để xác nhận chi tiết.</p>
+        </div>
+        <div class="reservation-form" style="text-align:center;">
+            <p>Cảm ơn bạn đã đặt chỗ tại <strong>@Model.RestaurantName</strong>.</p>
+            <div class="reservation-form-actions" style="justify-content:center;">
+                <button type="button" class="btn-submit-reservation" onclick="closeSuccessModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast" style="display:none;"></div>
+@section Scripts {
+    <script>
+        function openReservationModal(restaurantName, itemName) {
+            @if (!isLoggedIn)
+            {
+                <text>
+                window.location.href = '/Home/LoginUser?returnUrl=' + encodeURIComponent(window.location.pathname);
+                return;
+                </text>
+            }
+            document.getElementById('reservationModal').style.display = 'flex';
+            document.getElementById('restaurantName').value = restaurantName;
+            document.getElementById('restaurantNameDisplay').textContent = restaurantName;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReservationModal() {
+            document.getElementById('reservationModal').style.display = 'none';
+            document.getElementById('reservationForm').reset();
+            document.body.style.overflow = 'auto';
+        }
+
+        // Đóng modal khi click ra ngoài
+        document.getElementById('reservationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeReservationModal();
+            }
+        });
+
+        // Xử lý form submit
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+
+            // Hiển thị loading
+            const submitBtn = document.querySelector('.btn-submit-reservation');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang xử lý...';
+            submitBtn.disabled = true;
+
+            // Step 1: Start reservation to receive OTP
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+            fetch('@Url.Action("StartReservation", "Home")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': token
+                },
+                body: JSON.stringify({ ...data, __RequestVerificationToken: token })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (!data.success) { throw new Error(data.message || 'Có lỗi xảy ra.'); }
+
+                // Show OTP modal
+                openOtpModal(data.token, data.otpPreview);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('error', error.message || 'Có lỗi xảy ra. Vui lòng thử lại.');
+            })
+            .finally(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        });
+
+        // Set min date to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('reservationDate');
+            if (dateInput) {
+                dateInput.setAttribute('min', today);
+            }
+
+            // Auto-fill coupon from URL or sessionStorage
+            const urlParams = new URLSearchParams(window.location.search);
+            const couponFromUrl = urlParams.get('coupon');
+            const couponFromStorage = sessionStorage.getItem('selectedCouponCode');
+            const couponCode = couponFromUrl || couponFromStorage;
+            
+            if (couponCode) {
+                const couponInput = document.getElementById('restaurantDiscountCode');
+                if (couponInput) {
+                    couponInput.value = couponCode;
+                    sessionStorage.removeItem('selectedCouponCode');
+                    // Auto validate if button exists
+                    setTimeout(() => {
+                        const validateBtn = document.getElementById('btnValidateRestaurantCoupon');
+                        if (validateBtn) {
+                            validateBtn.click();
+                        }
+                    }, 300);
+                }
+            }
+
+            // Validate restaurant coupon
+            const btnC = document.getElementById('btnValidateRestaurantCoupon');
+            if(btnC){
+                btnC.addEventListener('click', async function(){
+                    const code = (document.getElementById('restaurantDiscountCode')?.value || '').trim();
+                    const msg = document.getElementById('restaurantCouponMsg');
+                    msg.textContent = '';
+                    msg.style.color = '#999';
+                    if(!code){ msg.style.color = '#e74c3c'; msg.textContent = 'Vui lòng nhập mã.'; return; }
+                    btnC.disabled = true; btnC.innerText = 'Đang kiểm tra...';
+                    try{
+                        const res = await fetch('/Promotions/Validate', {
+                            method:'POST', headers:{'Content-Type':'application/json'},
+                            body: JSON.stringify({ category:'restaurant', code: code, subtotal: 100000 })
+                        });
+                        const data = await res.json();
+                        if(data.success){ msg.style.color = '#2ecc71'; msg.textContent = 'Mã hợp lệ. Sẽ lưu cùng đơn đặt chỗ.'; }
+                        else { msg.style.color = '#e74c3c'; msg.textContent = data.message || 'Mã không hợp lệ.'; }
+                    }catch{ msg.style.color = '#e74c3c'; msg.textContent = 'Không thể kiểm tra mã.'; }
+                    finally{ btnC.disabled = false; btnC.innerText = 'Kiểm tra mã'; }
+                });
+            }
+        });
+
+        // OTP modal logic
+        function openOtpModal(token, otpPreview) {
+            const el = document.getElementById('otpModal');
+            el.style.display = 'flex';
+            el.dataset.token = token;
+            const preview = document.getElementById('otpPreview');
+            if (preview) { preview.textContent = otpPreview || ''; preview.style.display = otpPreview ? 'block' : 'none'; }
+        }
+        function closeOtpModal() {
+            const el = document.getElementById('otpModal');
+            el.style.display = 'none';
+            document.getElementById('otpCode').value = '';
+        }
+        document.getElementById('otpModal').addEventListener('click', function(e){ if (e.target === this) closeOtpModal(); });
+        document.getElementById('otpForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const token = document.getElementById('otpModal').dataset.token;
+            const otp = document.getElementById('otpCode').value.trim();
+            if (!otp) { showToast('error', 'Vui lòng nhập OTP'); return; }
+
+            const btn = document.getElementById('btnOtpConfirm');
+            const original = btn.innerHTML; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang xác nhận...'; btn.disabled = true;
+
+            fetch('@Url.Action("VerifyReservation", "Home")', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || '' },
+                body: JSON.stringify({ token: token, otp: otp })
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (!res.success) { throw new Error(res.message || 'OTP không hợp lệ.'); }
+                closeOtpModal();
+                closeReservationModal();
+                openSuccessModal();
+            })
+            .catch(err => { showToast('error', err.message || 'Có lỗi xảy ra.'); })
+            .finally(() => { btn.innerHTML = original; btn.disabled = false; });
+        });
+
+        function openSuccessModal() {
+            document.getElementById('successModal').style.display = 'flex';
+        }
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // simple toast
+        function showToast(type, message) {
+            const t = document.getElementById('toast');
+            t.className = 'toast ' + (type || 'info');
+            t.textContent = message;
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 3000);
+        }
+    </script>
+}

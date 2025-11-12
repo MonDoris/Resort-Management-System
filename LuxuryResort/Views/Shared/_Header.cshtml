@@ -1,0 +1,49 @@
+﻿@using LuxuryResort.Areas.Identity.Data
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<LuxuryResortUser> SignInManager
+@inject UserManager<LuxuryResortUser> UserManager
+
+<header class="main-header glass-header">
+    <div class="header-container">
+        <a href="/" class="header-logo">
+            Manchester Luxury
+        </a>
+
+        <nav class="main-nav">
+            <a href="/">Trang Chủ</a>
+            <a href="/Home/TimHieuThem">Về Chúng Tôi</a>
+            <a href="/Home/Dining">Ẩm Thực</a>
+            <a href="/Home/Facilities">Tiện Ích</a>
+            <a href="/Home/Offers">Ưu Đãi</a>
+            <a href="/Home/Contact">Liên Hệ</a>
+        </nav>
+
+        <div class="user-actions">
+            @if (SignInManager.IsSignedIn(User))
+            {
+                var currentUser = await UserManager.GetUserAsync(User);
+                var userDisplayName = currentUser?.FullName ?? currentUser?.UserName;
+
+                <a href="/Booking/MyBookings" class="action-btn glass-btn">
+                    <i class="fas fa-suitcase-rolling" style="font-size: 0.9rem;"></i>
+                    <span style="margin-left: 2px;">Quản lý đặt phòng</span>
+                </a>
+                <div class="user-welcome">
+                    <a href="/Profile" title="Hồ sơ cá nhân">@userDisplayName</a>
+                </div>
+                <form asp-area="Identity" asp-page="/Account/Logout" method="post" style="margin:0;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="action-btn logout-glass-btn">Đăng Xuất</button>
+                </form>
+            }
+            else
+            {
+                <a href="/Home/Rooms" class="action-btn glass-btn">Hạng Phòng</a>
+                <a href="/Home/LoginUser" class="action-btn logout-glass-btn" id="accountBtn">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Tài Khoản</span>
+                </a>
+            }
+        </div>
+    </div>
+</header>

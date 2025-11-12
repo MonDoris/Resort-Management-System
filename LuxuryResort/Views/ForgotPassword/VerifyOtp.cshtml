@@ -1,0 +1,355 @@
+@model LuxuryResort.Models.VerifyOtpViewModel
+@{
+    ViewData["Title"] = "Xác thực OTP - Manchester Luxury Resort";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. Thiết lập Nền và Căn giữa */
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Căn giữa chiều dọc */
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* Ẩn header và footer của layout chính */
+        .main-header, .main-footer {
+            display: none;
+        }
+
+        .main-content {
+            padding-top: 0;
+        }
+
+        /* 2. [QUÝ TỘC] Thiết kế Hộp Form */
+        .login-box {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(10, 10, 10, 0.85); /* Tăng độ tối 1 chút */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 3rem;
+            border-radius: 12px;
+            /* Viền màu vàng cổ */
+            border: 1px solid rgba(201, 168, 106, 0.3); /* #C9A86A với độ mờ */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); /* Đổ bóng sâu hơn */
+            text-align: center;
+        }
+
+        /* 3. [QUÝ TỘC] Logo và Tiêu đề */
+        .logo-container .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #C9A86A; /* Màu vàng cổ */
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .login-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #C9A86A; /* Màu vàng cổ */
+            margin-bottom: 0.5rem;
+        }
+
+        .login-box .subtitle {
+            font-size: 1rem;
+            font-weight: 300;
+            color: #ccc;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 4. [QUÝ TỘC] Form Inputs và Labels */
+        form {
+            text-align: left;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+            .input-group label {
+                display: block;
+                margin-bottom: 0.75rem;
+                font-size: 0.8rem;
+                color: #ddd;
+                text-transform: uppercase; /* VIẾT HOA */
+                letter-spacing: 1.5px; /* Giãn cách chữ */
+            }
+
+            .input-group .form-control {
+                width: 100%;
+                padding: 0.85rem 1rem;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid #555;
+                border-radius: 6px;
+                color: #fff;
+                font-size: 1rem;
+                font-family: 'Montserrat', sans-serif;
+                transition: border-color 0.3s, box-shadow 0.3s;
+            }
+
+                .input-group .form-control:focus {
+                    background: rgba(255, 255, 255, 0.1);
+                    border-color: #C9A86A; /* Viền vàng cổ khi focus */
+                    box-shadow: 0 0 10px rgba(201, 168, 106, 0.3); /* Hào quang */
+                    outline: none;
+                }
+
+        /* 5. [QUÝ TỘC] Nút Gửi */
+        .login-button {
+            width: 100%;
+            padding: 0.85rem;
+            border-radius: 6px;
+            background-color: transparent;
+            border: 2px solid #C9A86A;
+            color: #C9A86A;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+            .login-button:hover {
+                background-color: #C9A86A;
+                color: #1a1a1a;
+                box-shadow: 0 4px 15px rgba(201, 168, 106, 0.4);
+            }
+
+        .text-danger {
+            font-size: 0.85rem;
+            padding-top: 5px;
+        }
+
+        /* 6. [QUÝ TỘC] Link Đăng nhập */
+        .register-link {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+            .register-link p { /* Thêm style cho thẻ p */
+                margin-bottom: 0.75rem;
+            }
+
+            .register-link a {
+                color: #C9A86A; /* Màu vàng cổ */
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                .register-link a:hover {
+                    text-decoration: underline;
+                }
+
+        /* 7. Style cho thông báo TempData */
+        .alert-success-custom, .alert-danger-custom {
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid;
+        }
+
+        .alert-success-custom {
+            background: rgba(40, 167, 69, 0.7);
+            border-color: rgba(40, 167, 69, 1);
+        }
+
+        .alert-danger-custom {
+            background: rgba(220, 53, 69, 0.7);
+            border-color: rgba(220, 53, 69, 1);
+        }
+
+        /* 8. [MỚI] Style cho Ô OTP */
+        .otp-info {
+            background: rgba(201, 168, 106, 0.05); /* Nền vàng siêu nhạt */
+            border: 1px solid rgba(201, 168, 106, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #ccc;
+        }
+
+            .otp-info p {
+                margin: 0.5rem 0;
+            }
+
+            .otp-info strong {
+                color: #C9A86A; /* Màu vàng cổ cho email */
+                font-weight: 600;
+                word-break: break-all; /* Tránh vỡ layout nếu email quá dài */
+            }
+
+            .otp-info small {
+                font-style: italic;
+                font-size: 0.9rem;
+            }
+
+        .input-group .otp-input {
+            /* Kế thừa từ .form-control */
+            text-align: center;
+            font-size: 2.25rem; /* To, rõ */
+            font-weight: 600;
+            letter-spacing: 0.75rem; /* Giãn cách các số */
+            /* Điều chỉnh padding để chữ "000000" căn giữa hoàn hảo */
+            padding-left: calc(1rem + 0.75rem);
+        }
+
+            .input-group .otp-input::placeholder {
+                color: #555; /* Placeholder màu tối hơn */
+                font-weight: 300;
+                letter-spacing: 0.75rem;
+            }
+
+    </style>
+}
+
+<div class="login-box">
+    <div class="logo-container">
+        <h1 class="logo-text">Manchester Luxury</h1>
+    </div>
+
+    <h2>Xác thực OTP</h2>
+    <p class="subtitle">Nhập mã OTP đã được gửi đến email của bạn</p>
+
+    <div class="otp-info">
+        <p><strong>@Model.Email</strong></p>
+        <p><small>Mã OTP có hiệu lực trong <span id="countdown-timer">5:00</span> phút</small></p>
+        
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert-success-custom">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert-danger-custom">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <form asp-action="VerifyOtp" method="post">
+        <input asp-for="Email" type="hidden" />
+
+        <div class="input-group">
+            <label asp-for="Otp">Mã OTP (6 chữ số)</label>
+            <input asp-for="Otp" class="form-control otp-input" autocomplete="off" aria-required="true"
+                   placeholder="000000" maxlength="6" pattern="[0-9]{6}" />
+            <span asp-validation-for="Otp" class="text-danger"></span>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <button type="submit" class="login-button">Xác thực OTP</button>
+    </form>
+
+    <div class="register-link">
+        <p>Chưa nhận được mã? <a asp-action="Index">Gửi lại mã OTP</a></p>
+        <p>Nhớ mật khẩu? <a asp-action="LoginUser" asp-controller="Home">Đăng nhập ngay</a></p>
+    </div>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const otpInput = document.querySelector('input[name="Otp"]');
+            const countdownElement = document.getElementById('countdown-timer');
+            
+            if (otpInput) {
+                otpInput.focus();
+
+                // Chỉ cho phép nhập số
+                otpInput.addEventListener('input', function(e) {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                });
+
+                // Tự động submit khi nhập đủ 6 số
+                otpInput.addEventListener('input', function(e) {
+                    if (this.value.length === 6) {
+                        this.form.submit();
+                    }
+                });
+            }
+
+            // Thời gian đếm ngược 5 phút (300 giây)
+            let timeLeft = 300; // 5 phút = 300 giây
+            
+            function updateCountdown() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                if (countdownElement) {
+                    countdownElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                }
+                
+                if (timeLeft <= 0) {
+                    // Hiển thị thông báo hết hạn
+                    if (countdownElement) {
+                        countdownElement.textContent = "0:00";
+                        countdownElement.style.color = "#dc3545"; // Màu đỏ
+                    }
+                    
+                    // Thêm thông báo hết hạn
+                    const otpInfo = document.querySelector('.otp-info');
+                    if (otpInfo && !document.querySelector('.otp-expired-message')) {
+                        const expiredMessage = document.createElement('p');
+                        expiredMessage.className = 'otp-expired-message';
+                        expiredMessage.style.color = '#dc3545';
+                        expiredMessage.style.fontWeight = 'bold';
+                        expiredMessage.style.marginTop = '10px';
+                        expiredMessage.textContent = '⚠️ Mã OTP đã hết hạn! Vui lòng gửi lại mã mới.';
+                        otpInfo.appendChild(expiredMessage);
+                    }
+                    
+                    // Disable nút submit
+                    const submitButton = document.querySelector('.login-button');
+                    if (submitButton) {
+                        submitButton.disabled = true;
+                        submitButton.textContent = 'Mã OTP đã hết hạn';
+                        submitButton.style.opacity = '0.6';
+                    }
+                    
+                    return;
+                }
+                
+                timeLeft--;
+                setTimeout(updateCountdown, 1000);
+            }
+            
+            // Bắt đầu đếm ngược
+            updateCountdown();
+        });
+    </script>
+}

@@ -1,0 +1,114 @@
+﻿@using LuxuryResort.Areas.Identity.Data
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<LuxuryResortUser> SignInManager
+@inject UserManager<LuxuryResortUser> UserManager
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentUser = await UserManager.GetUserAsync(User);
+    var userFullName = currentUser?.FullName ?? User.Identity.Name;
+    var q = ViewContext?.HttpContext?.Request?.Query;
+    var currentRestaurantName = q.ContainsKey("restaurantName") ? q["restaurantName"].ToString() : null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Panel</title>
+
+    <link rel="stylesheet" href="~/css/admin-layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-management.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body{background:#f6f8fb}
+        .admin-wrapper{display:flex;min-height:100vh}
+        .sidebar{width:240px;background:#ffffff;border-right:1px solid #edf0f4}
+        .sidebar-header{padding:18px 16px;border-bottom:1px solid #edf0f4}
+        .sidebar-header h3{margin:0;color:#102a43}
+        .sidebar-nav{list-style:none;margin:0;padding:10px}
+        .sidebar-nav .nav-item a{display:flex;gap:10px;align-items:center;padding:10px 12px;color:#334e68;border-radius:10px;text-decoration:none}
+        .sidebar-nav .nav-item.active a,.sidebar-nav .nav-item a:hover{background:#f3f7ff;color:#1a365d}
+        .topbar{height:58px;background:#ffffff;border-bottom:1px solid #edf0f4;display:flex;align-items:center;justify-content:flex-end;padding:0 16px}
+        .logout-btn{background:#f56565;color:#fff;border:none;border-radius:8px;padding:8px 12px;margin-left:12px}
+        .main-content{flex:1;display:flex;flex-direction:column}
+        .content-body{padding:18px}
+        .data-table{width:100%;border-collapse:collapse}
+        .data-table th,.data-table td{padding:10px;border-bottom:1px solid #edf0f4}
+        .data-table thead th{background:#fafbfc;color:#334e68}
+        .filter-panel{background:#fff;border:1px solid #edf0f4;border-radius:12px;padding:14px;margin-bottom:14px}
+        .btn{display:inline-block;padding:.55rem .9rem;border-radius:10px;border:1px solid #dfe3ea;background:#ffffff;color:#102a43;text-decoration:none}
+        .btn-primary{background:#3a7afe;border-color:#3a7afe;color:#fff}
+        .btn-danger{background:#e53e3e;border-color:#e53e3e;color:#fff}
+        .form-control, select, input[type="text"], input[type="date"], input[type="time"], input[type="number"]{padding:.6rem .8rem;border:1px solid #dfe3ea;border-radius:10px}
+    </style>
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>MXR Admin</h3>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="nav-item @(currentController == "Dashboard" ? "active" : "")">
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+                </li>
+                <li class="nav-item @(currentController == "Bookings" ? "active" : "")">
+                    <a asp-area="Admin" asp-controller="Bookings" asp-action="Index"><i class="fas fa-calendar-check"></i><span>Quản lý Đặt phòng</span></a>
+                </li>
+                <li class="nav-item @(currentController == "RoomTypes" ? "active" : "")">
+                    <a asp-area="Admin" asp-controller="RoomTypes" asp-action="Index"><i class="fas fa-bed"></i><span>Quản lý Hạng phòng</span></a>
+                </li>          
+                <li class="nav-item @(currentController == "RoomInstances" ? "active" : "")">
+                    <a asp-area="Admin" asp-controller="RoomInstances" asp-action="Index"><i class="fas fa-door-open"></i><span>Quản lý Phòng</span></a>
+                </li>
+                @if (User.IsInRole("Quản lý"))
+                {
+                    <li class="nav-item @(currentController == "Staff" ? "active" : "")">
+                        <a asp-area="Admin" asp-controller="Staff" asp-action="Index"><i class="fas fa-user-shield"></i><span>Quản lý Nhân viên</span></a>
+                    </li>
+                }
+                <li class="nav-item @(currentController == "Customers" ? "active" : "")">
+                    <a asp-area="Admin" asp-controller="Customers" asp-action="Index"><i class="fas fa-users"></i><span>Quản lý Khách hàng</span></a>
+                </li>
+                <li class="nav-item @((currentController == "RestaurantReservations" && !string.Equals(currentRestaurantName, "Spa", System.StringComparison.OrdinalIgnoreCase)) ? "active" : "")">
+                    <a asp-area="Admin" asp-controller="RestaurantReservations" asp-action="Index"><i class="fas fa-utensils"></i><span>Quản lý Đặt chỗ Nhà hàng</span></a>
+                </li>
+                <li class="nav-item @((currentController == "RestaurantReservations" && string.Equals(currentRestaurantName, "Spa", System.StringComparison.OrdinalIgnoreCase)) ? "active" : "")">
+                    <a asp-area="Admin" asp-controller="RestaurantReservations" asp-action="Index" asp-route-restaurantName="Spa"><i class="fas fa-spa"></i><span>Đặt lịch Spa</span></a>
+                </li>
+                <li class="nav-item @(currentController == "WaterActivityBookings" ? "active" : "")">
+                    <a asp-area="Admin" asp-controller="WaterActivityBookings" asp-action="Index"><i class="fas fa-swimming-pool"></i><span>Thể thao Dưới nước</span></a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="user-info">
+                    <span>Chào, @userFullName!</span>
+                    <form asp-area="Identity" asp-page="/Account/Logout" method="post">
+                        @Html.AntiForgeryToken() <button type="submit" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                        </button>
+                    </form>
+                </div>
+            </header>
+            <div class="content-body">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

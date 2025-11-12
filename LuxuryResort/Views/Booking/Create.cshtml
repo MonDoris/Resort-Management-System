@@ -1,0 +1,419 @@
+﻿@model LuxuryResort.Models.BookingViewModel
+@{
+    ViewData["Title"] = "Xác nhận & Đặt phòng";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/booking.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/menu.css" asp-append-version="true" />
+    <style>
+        .coupon-row{display:flex;gap:8px;align-items:center}
+        .coupon-input{flex:1;padding:.6rem .8rem;border:1px solid #dcdfe6;border-radius:8px;transition:border-color .2s,box-shadow .2s}
+        .coupon-input:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+        .coupon-apply{padding:.55rem .9rem;border:none;border-radius:8px;background:#6366f1;color:#fff;font-weight:600;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:6px}
+        .coupon-apply:hover{background:#4f46e5}
+        .coupon-msg{margin-top:.35rem;font-size:.9rem}
+        .coupon-msg.success{color:#16a34a}
+        .coupon-msg.error{color:#ef4444}
+    </style>
+}
+
+<div class="booking-container">
+    <div class="booking-header">
+        <h1>Xác nhận & Đặt phòng</h1>
+        <div class="stepper">
+            <div class="step active" data-target="#section-details"><span>1</span> Chi tiết</div>
+            <div class="step" data-target="#section-info"><span>2</span> Thông tin</div>
+            <div class="step" data-target="#section-payment"><span>3</span> Hoàn tất</div>
+        </div>
+    </div>
+
+    <form asp-controller="Booking" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        @* This validation summary shows errors not tied to a specific property *@
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        @* Hidden fields to post essential data back to the server *@
+        <input type="hidden" asp-for="SelectedRoomId" />
+
+        <div class="booking-grid">
+            <div class="left-column">
+
+                <div class="form-section" id="section-details">
+                    <h3>Chi tiết kỳ nghỉ của bạn</h3>
+                    <div class="form-group">
+                        <label>Loại phòng</label>
+                        <input type="text" class="form-control" value="@Model.SelectedRoom.Type" readonly />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ngày nhận phòng</label>
+                            <div class="form-control" style="background:#f8f9fa;">@Model.CheckInDate.ToString("dd/MM/yyyy")</div>
+                            <input type="hidden" name="CheckInDate" value="@Model.CheckInDate.ToString("yyyy-MM-dd")" />
+                        </div>
+                        <div class="form-group">
+                            <label>Ngày trả phòng</label>
+                            <div class="form-control" style="background:#f8f9fa;">@Model.CheckOutDate.ToString("dd/MM/yyyy")</div>
+                            <input type="hidden" name="CheckOutDate" value="@Model.CheckOutDate.ToString("yyyy-MM-dd")" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="Adults">Người lớn</label>
+                            <select asp-for="Adults" class="form-control" id="adultsSelect">
+                                @for (int i = 1; i <= 6; i++)
+                                {
+                                    <option value="@i" selected="@(Model.Adults == i)">@i người</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Adults" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Children">Trẻ em</label>
+                            <select asp-for="Children" class="form-control" id="childrenSelect">
+                                @for (int i = 0; i <= 4; i++)
+                                {
+                                    <option value="@i" selected="@(Model.Children == i)">@i trẻ em</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Children" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section" id="section-info">
+                    <h3>Thông tin của bạn</h3>
+                    <div class="form-group">
+                        <label asp-for="FullName">Họ và Tên</label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="Email"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Phone">Số điện thoại</label>
+                            <input asp-for="Phone" class="form-control" />
+                            <span asp-validation-for="Phone" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Yêu cầu đặc biệt & Dịch vụ bổ sung</h3>
+                    <div class="form-group">
+                        <label asp-for="SpecialRequest">Yêu cầu đặc biệt (tùy chọn)</label>
+                        <textarea asp-for="SpecialRequest" class="form-control" rows="4" placeholder="Ví dụ: phòng tầng cao..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Mã giảm giá</h3>
+                    <div class="form-group">
+                        <label for="bookingDiscountCode">Nhập mã giảm giá</label>
+                        <div class="coupon-row">
+                            <input type="text" id="bookingDiscountCode" name="DiscountCode" value="@Model.DiscountCode" placeholder="Nhập mã hoặc chọn từ danh sách" class="coupon-input" />
+                            <a href="@Url.Action("MyCoupons", "Profile", new { category = "booking", returnUrl = Context.Request.Path + Context.Request.QueryString })" class="coupon-apply" style="background:#6366f1; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                                <i class="fas fa-ticket-alt"></i> Chọn mã
+                            </a>
+                            <button type="button" id="applyBookingCoupon" class="coupon-apply">Áp dụng</button>
+                        </div>
+                        <div id="bookingCouponMsg" class="coupon-msg"></div>
+                        <input type="hidden" id="bookingDiscountAmount" name="DiscountAmount" value="@(Model.DiscountAmount ?? 0)" />
+                    </div>
+                </div>
+
+                <div class="form-section" id="section-payment">
+                    <h3>Phương thức thanh toán</h3>
+                    <div class="payment-options">
+                        <label>
+                            <input asp-for="PaymentMethod" type="radio" value="vnpay" checked>
+                            <span class="payment-option">
+                                <strong>VNPay</strong>
+                                <small>Thanh toán online qua cổng VNPay</small>
+                            </span>
+                        </label>
+                        <label>
+                            <input asp-for="PaymentMethod" type="radio" value="hotel">
+                            <span class="payment-option">
+                                <strong>Thanh toán tại nơi nghỉ</strong>
+                                <small>Thanh toán khi nhận phòng</small>
+                            </span>
+                        </label>
+                    </div>
+                    <div id="vnpay-info" class="payment-info">
+                        <div class="form-group">
+                            <p>Thanh toán nhanh chóng và an toàn qua VNPay. Thẻ ATM nội địa, thẻ tín dụng/ghi nợ hoặc QR.</p>
+                        </div>
+                    </div>
+                    <div id="hotel-info" class="payment-info" style="display: none;">
+                        <div class="form-group">
+                            <p>Bạn sẽ thanh toán trực tiếp khi nhận phòng tại khách sạn.</p>
+                            <div class="hotel-payment-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-hotel"></i>
+                                    <span>Thanh toán tại khách sạn</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-cash-register"></i>
+                                    <span>Tiền mặt hoặc thẻ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <p>Bằng việc nhấn nút "Hoàn tất đặt phòng", bạn đồng ý với các <a href="#">Điều khoản & Điều kiện</a>.</p>
+                    <button type="submit" class="cta-button">Hoàn Tất Đặt Phòng</button>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="summary-box">
+                    <img src="@Model.SelectedRoom.ImageUrl" alt="@Model.SelectedRoom.Type" class="room-image">
+                    <div class="summary-content">
+                        <h3>@Model.SelectedRoom.Type</h3>
+                        <ul class="amenities-list">
+                            <li>📏 @Model.SelectedRoom.Area m²</li>
+                            <li>🛌 @Model.SelectedRoom.BedType</li>
+                            <li>🌊 @Model.SelectedRoom.ViewType</li>
+                        </ul>
+
+                        <div class="summary-section">
+                            <h4>Tóm tắt kỳ nghỉ</h4>
+                            <p><strong>Nhận phòng:</strong> @Model.CheckInDate.ToString("dd/MM/yyyy")</p>
+                            <p><strong>Trả phòng:</strong> @Model.CheckOutDate.ToString("dd/MM/yyyy")</p>
+                            @{
+                                var numberOfNights = (int)(Model.CheckOutDate - Model.CheckInDate).TotalDays;
+                                if (numberOfNights <= 0) { numberOfNights = 1; } // Avoid zero or negative nights
+                            }
+                            <p><strong>Thời gian ở:</strong> @numberOfNights đêm</p>
+                            <p><strong>Khách:</strong> <span id="summaryAdults">@Model.Adults</span> người lớn, <span id="summaryChildren">@Model.Children</span> trẻ em</p>
+                        </div>
+
+                        <div class="summary-section">
+                            <h4>Chi tiết chi phí</h4>
+                            @{
+                                var totalAmount = Model.SelectedRoom.PricePerNight * numberOfNights;
+                            }
+                            <div class="cost-item">
+                                <span>Giá phòng (@numberOfNights đêm)</span>
+                                <span>@totalAmount.ToString("N0") ₫</span>
+                            </div>
+                            <div class="cost-item">
+                                <span>Giảm</span>
+                                <span id="bookingDiscountDisplay">0 ₫</span>
+                            </div>
+                            <div class="cost-total">
+                                <span>Tổng cộng</span>
+                                <span id="bookingTotalDisplay">@totalAmount.ToString("N0") ₫</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Modal thông báo phòng đã kín -->
+@if (TempData["PaymentError"] != null)
+{
+    <div id="roomUnavailableModal" class="custom-modal">
+        <div class="custom-modal-overlay"></div>
+        <div class="custom-modal-container">
+            <div class="custom-modal-content">
+                <div class="modal-icon-wrapper">
+                    <div class="modal-icon error-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" fill="#FFE5E5"/>
+                            <path d="M12 8V12M12 16H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <h2 class="modal-title">Phòng đã kín</h2>
+                <div class="modal-message">
+                    <p class="message-primary">@TempData["PaymentError"]</p>
+                    <p class="message-secondary">We're sorry, this room type is fully booked for the selected dates.</p>
+                </div>
+                <div class="modal-suggestions">
+                    <div class="suggestion-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 7V3M16 7V3M7 11H17M5 21H19C20.1046 21 21 20.1046 21 19V7C21 5.89543 20.1046 5 19 5H5C3.89543 5 3 5.89543 3 7V19C3 20.1046 3.89543 21 5 21Z" stroke="#6366F1" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Thử chọn khoảng thời gian khác</span>
+                    </div>
+                    <div class="suggestion-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9 22V12H15V22" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Xem các loại phòng khác</span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <a href="/Availability" class="btn-modal btn-primary">Tìm phòng khác</a>
+                    <button type="button" class="btn-modal btn-secondary" onclick="closeRoomUnavailableModal()">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const paymentRadios = document.querySelectorAll('input[name="PaymentMethod"]');
+            const vnpayInfo = document.getElementById('vnpay-info');
+            const hotelInfo = document.getElementById('hotel-info');
+            const steps = document.querySelectorAll('.stepper .step');
+
+            function togglePaymentInfo() {
+                const selectedValue = document.querySelector('input[name="PaymentMethod"]:checked').value;
+                
+                // Ẩn tất cả thông tin thanh toán
+                vnpayInfo.style.display = 'none';
+                hotelInfo.style.display = 'none';
+                
+                // Hiển thị thông tin tương ứng
+                if (selectedValue === 'vnpay') {
+                    vnpayInfo.style.display = 'block';
+                } else if (selectedValue === 'hotel') {
+                    hotelInfo.style.display = 'block';
+                }
+            }
+
+            paymentRadios.forEach(radio => {
+                radio.addEventListener('change', togglePaymentInfo);
+            });
+
+            // Initial check on page load
+            togglePaymentInfo();
+
+            // Smooth scroll to sections when clicking stepper
+            steps.forEach(step => {
+                step.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    if (!target) return;
+                    const el = document.querySelector(target);
+                    if (el) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        steps.forEach(s => s.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+
+            // Hiển thị modal nếu có thông báo lỗi
+            const roomUnavailableModal = document.getElementById('roomUnavailableModal');
+            if (roomUnavailableModal) {
+                roomUnavailableModal.classList.add('show');
+                document.body.style.overflow = 'hidden'; // Không cho scroll khi modal mở
+            }
+
+            // Auto-fill coupon from URL or sessionStorage
+            const urlParams = new URLSearchParams(window.location.search);
+            const couponFromUrl = urlParams.get('coupon');
+            const couponFromStorage = sessionStorage.getItem('selectedCouponCode');
+            const couponCode = couponFromUrl || couponFromStorage;
+            
+            if (couponCode) {
+                const couponInput = document.getElementById('bookingDiscountCode');
+                if (couponInput) {
+                    couponInput.value = couponCode;
+                    sessionStorage.removeItem('selectedCouponCode');
+                    // Auto apply if button exists
+                    setTimeout(() => {
+                        const applyBtn = document.getElementById('applyBookingCoupon');
+                        if (applyBtn) {
+                            applyBtn.click();
+                        }
+                    }, 300);
+                }
+            }
+
+            // Cập nhật summary khi thay đổi số người lớn hoặc trẻ em
+            const adultsSelect = document.getElementById('adultsSelect');
+            const childrenSelect = document.getElementById('childrenSelect');
+            const summaryAdults = document.getElementById('summaryAdults');
+            const summaryChildren = document.getElementById('summaryChildren');
+
+            if (adultsSelect && summaryAdults) {
+                adultsSelect.addEventListener('change', function() {
+                    summaryAdults.textContent = this.value;
+                });
+            }
+
+            if (childrenSelect && summaryChildren) {
+                childrenSelect.addEventListener('change', function() {
+                    summaryChildren.textContent = this.value;
+                });
+            }
+        });
+
+        // Áp dụng mã giảm giá cho booking
+        (function(){
+            const btn = document.getElementById('applyBookingCoupon');
+            if(!btn) return;
+            btn.addEventListener('click', async function(){
+                const code = (document.getElementById('bookingDiscountCode')?.value || '').trim();
+                const totalText = document.getElementById('bookingTotalDisplay').textContent || '0';
+                const base = parseInt(totalText.replace(/[^0-9]/g,''));
+                const msg = document.getElementById('bookingCouponMsg');
+                msg.className = 'coupon-msg';
+                msg.textContent = '';
+                if(!code){ msg.classList.add('error'); msg.textContent = 'Vui lòng nhập mã giảm giá.'; return; }
+                try{
+                    btn.disabled = true; btn.textContent = 'Đang kiểm tra...';
+                    const res = await fetch('/Promotions/Validate',{
+                        method:'POST', headers:{'Content-Type':'application/json'},
+                        body: JSON.stringify({ category:'booking', code: code, subtotal: base })
+                    });
+                    const data = await res.json();
+                    if(!data.success){ msg.classList.add('error'); msg.textContent = data.message || 'Mã không hợp lệ.'; return; }
+                    const discount = Math.max(0, Math.min(base, Math.round(data.discount || 0)));
+                    document.getElementById('bookingDiscountAmount').value = discount;
+                    document.getElementById('bookingDiscountDisplay').textContent = discount.toLocaleString('vi-VN') + ' ₫';
+                    const newTotal = Math.max(0, base - discount);
+                    document.getElementById('bookingTotalDisplay').textContent = newTotal.toLocaleString('vi-VN') + ' ₫';
+                    msg.classList.add('success'); msg.textContent = `Áp dụng thành công: -${discount.toLocaleString('vi-VN')} ₫`;
+                }catch(e){ alert('Không thể kiểm tra mã.'); }
+                finally{ btn.disabled = false; btn.textContent = 'Áp dụng'; }
+            });
+        })();
+
+        function closeRoomUnavailableModal() {
+            const modal = document.getElementById('roomUnavailableModal');
+            if (modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = ''; // Cho phép scroll lại
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                }, 300);
+            }
+        }
+
+
+        // Đóng modal khi click vào overlay
+        document.addEventListener('click', function(e) {
+            const modal = document.getElementById('roomUnavailableModal');
+            if (modal && e.target.classList.contains('custom-modal-overlay')) {
+                closeRoomUnavailableModal();
+            }
+        });
+
+        // Đóng modal khi nhấn ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeRoomUnavailableModal();
+            }
+        });
+    </script>
+}

@@ -1,0 +1,302 @@
+@model LuxuryResort.Models.ProfileViewModel
+@using LuxuryResort.Models
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<div class="profile-container">
+    @if (TempData["TierUpgradeMessage"] != null)
+    {
+        <div class="tier-upgrade-notification">
+            <div class="tier-upgrade-content">
+                <i class="fas fa-gift"></i>
+                <div class="tier-upgrade-text">
+                    <strong>@TempData["TierUpgradeMessage"]</strong>
+                    @if (TempData["NewCouponCode"] != null)
+                    {
+                        <div class="tier-upgrade-coupon">
+                            <span>Mã của bạn: <strong id="newCouponCode">@TempData["NewCouponCode"]</strong></span>
+                            <button class="btn-copy-coupon-small" onclick="copyCouponCode()">
+                                <i class="fas fa-copy"></i> Sao chép
+                            </button>
+                        </div>
+                    }
+                </div>
+                <button class="tier-upgrade-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+            </div>
+        </div>
+    }
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <i class="fas fa-user-circle"></i>
+        </div>
+        <div class="profile-info">
+            <div class="profile-name-tier">
+                <h1>@Model.User.FullName</h1>
+                <div class="membership-badge @Model.MembershipTierCssClass" id="membershipBadge" style="cursor: pointer;" title="Xem ưu đãi">
+                    <i class="fas @Model.MembershipTierIcon"></i>
+                    <span>@Model.MembershipTierName</span>
+                </div>
+            </div>
+            <p class="profile-email">@Model.User.Email</p>
+            @if (Model.MembershipTier != MembershipHelper.MembershipTier.Diamond && !string.IsNullOrEmpty(Model.NextTierName))
+            {
+                <div class="tier-progress">
+                    <div class="tier-progress-header">
+                        <span class="tier-progress-label">Tiến độ lên @Model.NextTierName</span>
+                        <span class="tier-progress-percentage">@Model.ProgressPercentage%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: @Model.ProgressPercentage%"></div>
+                    </div>
+                    <div class="tier-progress-footer">
+                        <span>@Model.CurrentTierThreshold.ToString("N0") VNĐ</span>
+                        <span>@Model.NextTierThreshold.ToString("N0") VNĐ</span>
+                    </div>
+                </div>
+            }
+            else if (Model.MembershipTier == MembershipHelper.MembershipTier.Diamond)
+            {
+                <div class="tier-progress">
+                    <div class="tier-progress-header">
+                        <span class="tier-progress-label">Bạn đã đạt hạng cao nhất!</span>
+                        <span class="tier-progress-percentage">100%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+            }
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <span class="stat-number">@Model.TotalBookings</span>
+                    <span class="stat-label">Lần đặt phòng</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">@Model.TotalNights</span>
+                    <span class="stat-label">Đêm nghỉ</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">@Model.TotalSpent.ToString("N0") VNĐ</span>
+                    <span class="stat-label">Tổng chi tiêu</span>
+                </div>
+            </div>
+        </div>
+        <a href="@Url.Action("MyCoupons", "Profile")" class="coupon-avatar-btn" title="Xem mã giảm giá">
+            <i class="fas fa-ticket-alt"></i>
+        </a>
+    </div>
+
+    <div class="profile-content">
+        <div class="profile-sidebar">
+            <nav class="profile-nav">
+                <a href="@Url.Action("Index", "Profile")" class="nav-item active">
+                    <i class="fas fa-user"></i>
+                    <span>Thông tin cá nhân</span>
+                </a>
+                <a href="@Url.Action("Edit", "Profile")" class="nav-item">
+                    <i class="fas fa-edit"></i>
+                    <span>Chỉnh sửa thông tin</span>
+                </a>
+                <a href="@Url.Action("BookingHistory", "Profile")" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>Lịch sử đặt phòng</span>
+                </a>
+                <a href="@Url.Action("Preferences", "Profile")" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Tùy chọn</span>
+                </a>
+                <a href="@Url.Action("MyCoupons", "Profile")" class="nav-item">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>Mã giảm giá</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="profile-main">
+            <div class="profile-section">
+                <h2>Thông tin cá nhân</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Họ và tên:</label>
+                        <span>@Model.User.FullName</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Email:</label>
+                        <span>@Model.User.Email</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Số điện thoại:</label>
+                        <span>@(Model.User.PhoneNumber ?? "Chưa cập nhật")</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Ngày sinh:</label>
+                        <span>@(Model.User.DateOfBirth?.ToString("dd/MM/yyyy") ?? "Chưa cập nhật")</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Địa chỉ:</label>
+                        <span>@(Model.User.Address ?? "Chưa cập nhật")</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Quốc tịch:</label>
+                        <span>@(Model.User.Nationality ?? "Chưa cập nhật")</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Số hộ chiếu:</label>
+                        <span>@(Model.User.PassportNumber ?? "Chưa cập nhật")</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h2>Lịch sử đặt phòng gần đây</h2>
+                @if (Model.Bookings.Any())
+                {
+                    <div class="booking-list">
+                        @foreach (var booking in Model.Bookings.Take(5))
+                        {
+                            <div class="booking-item">
+                                <div class="booking-info">
+                                    <h4>@booking.RoomInstance?.Room?.Type</h4>
+                                    <p>Phòng @booking.RoomInstance?.RoomNumber</p>
+                                    <p>@booking.CheckInDate.ToString("dd/MM/yyyy") - @booking.CheckOutDate.ToString("dd/MM/yyyy")</p>
+                                </div>
+                                <div class="booking-status">
+                                    <span class="status-badge status-@booking.Status.ToLower().Replace("_", "-")">@booking.Status</span>
+                                    <p class="booking-amount">@booking.TotalAmount.ToString("N0") VNĐ</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div class="view-all">
+                        <a href="@Url.Action("BookingHistory", "Profile")" class="btn btn-outline">Xem tất cả</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <p>Bạn chưa có lịch sử đặt phòng nào</p>
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-primary">Đặt phòng ngay</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal hiển thị ưu đãi hạng thành viên -->
+<div id="tierBenefitsModal" class="tier-benefits-modal" style="display: none;">
+    <div class="tier-benefits-modal-content">
+        <button class="tier-benefits-close" id="closeTierModal">&times;</button>
+        <div class="tier-benefits-header">
+            <h2 id="tierBenefitsTitle">Ưu đãi hạng thành viên</h2>
+        </div>
+        <div class="tier-benefits-body">
+            <ul id="tierBenefitsList" class="tier-benefits-list">
+                <!-- Benefits will be loaded here -->
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const badge = document.getElementById('membershipBadge');
+        const modal = document.getElementById('tierBenefitsModal');
+        const closeBtn = document.getElementById('closeTierModal');
+        const titleEl = document.getElementById('tierBenefitsTitle');
+        const benefitsList = document.getElementById('tierBenefitsList');
+
+        const tierBenefits = {
+            'None': @Html.Raw(Json.Serialize(MembershipHelper.GetTierBenefits(MembershipHelper.MembershipTier.None))),
+            'Bronze': @Html.Raw(Json.Serialize(MembershipHelper.GetTierBenefits(MembershipHelper.MembershipTier.Bronze))),
+            'Silver': @Html.Raw(Json.Serialize(MembershipHelper.GetTierBenefits(MembershipHelper.MembershipTier.Silver))),
+            'Gold': @Html.Raw(Json.Serialize(MembershipHelper.GetTierBenefits(MembershipHelper.MembershipTier.Gold))),
+            'Diamond': @Html.Raw(Json.Serialize(MembershipHelper.GetTierBenefits(MembershipHelper.MembershipTier.Diamond)))
+        };
+
+        const tierNames = {
+            'None': @Html.Raw(Json.Serialize(MembershipHelper.GetTierName(MembershipHelper.MembershipTier.None))),
+            'Bronze': @Html.Raw(Json.Serialize(MembershipHelper.GetTierName(MembershipHelper.MembershipTier.Bronze))),
+            'Silver': @Html.Raw(Json.Serialize(MembershipHelper.GetTierName(MembershipHelper.MembershipTier.Silver))),
+            'Gold': @Html.Raw(Json.Serialize(MembershipHelper.GetTierName(MembershipHelper.MembershipTier.Gold))),
+            'Diamond': @Html.Raw(Json.Serialize(MembershipHelper.GetTierName(MembershipHelper.MembershipTier.Diamond)))
+        };
+
+        function openModal() {
+            const currentTier = '@Model.MembershipTier.ToString()';
+            const benefits = tierBenefits[currentTier] || [];
+            const tierName = tierNames[currentTier] || @Html.Raw(Json.Serialize(Model.MembershipTierName));
+
+            titleEl.innerHTML = 'Ưu đãi ' + tierName;
+            benefitsList.innerHTML = '';
+
+            if (benefits.length === 0) {
+                const li = document.createElement('li');
+                li.textContent = 'Không có ưu đãi nào.';
+                benefitsList.appendChild(li);
+            } else {
+                benefits.forEach(function(benefit) {
+                    const li = document.createElement('li');
+                    li.textContent = benefit;
+                    benefitsList.appendChild(li);
+                });
+            }
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        badge?.addEventListener('click', openModal);
+        closeBtn?.addEventListener('click', closeModal);
+        modal?.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.style.display === 'flex') {
+                closeModal();
+            }
+        });
+
+        // Copy coupon code function
+        window.copyCouponCode = function() {
+            const codeElement = document.getElementById('newCouponCode');
+            if (codeElement) {
+                const code = codeElement.textContent.trim();
+                navigator.clipboard.writeText(code).then(function() {
+                    alert('Đã sao chép mã giảm giá: ' + code);
+                }).catch(function() {
+                    // Fallback for older browsers
+                    const textArea = document.createElement('textarea');
+                    textArea.value = code;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    alert('Đã sao chép mã giảm giá: ' + code);
+                });
+            }
+        };
+    })();
+</script>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+}

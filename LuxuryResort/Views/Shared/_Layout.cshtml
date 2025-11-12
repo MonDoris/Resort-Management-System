@@ -1,0 +1,411 @@
+﻿@using LuxuryResort.Areas.Identity.Data
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<LuxuryResortUser> SignInManager
+@inject UserManager<LuxuryResortUser> UserManager
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Manchester Luxury Resort</title>
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    <partial name="_Header" />
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <partial name="_Footer" />
+
+    @* Ẩn modal đăng nhập vì đã có trang LoginUser riêng
+    @if (!SignInManager.IsSignedIn(User))
+    {
+        <div class="modal-overlay" id="authModal">
+            <div class="modal-content">
+                <div class="modal-image-panel">
+                    <h3>Chào mừng đến Manchester</h3>
+                    <p>Đăng nhập hoặc đăng ký để nhận những ưu đãi độc quyền dành cho thành viên.</p>
+                </div>
+
+                <div class="modal-form-panel">
+                    <button class="close-modal" id="closeModalBtn">&times;</button>
+                    <div class="modal-tabs">
+                        <button class="tab-button active" data-tab="login">Đăng Nhập</button>
+                        <button class="tab-button" data-tab="register">Đăng Ký</button>
+                    </div>
+
+                    <div class="tab-content active" id="login">
+                        <h2>Đăng Nhập Tài Khoản</h2>
+                        <div id="loginNotification" class="notification"></div>
+                        <form id="loginForm" method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" name="Input.Email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Mật khẩu</label>
+                                <input type="password" name="Input.Password" class="form-control" required>
+                            </div>
+                            <button type="submit" class="submit-btn">Đăng Nhập</button>
+                        </form>
+                    </div>
+
+                    <div class="tab-content" id="register">
+                        <h2>Tạo Tài Khoản Mới</h2>
+                        <div id="notification" class="notification"></div>
+                        <form id="registerForm" method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="form-group">
+                                <label>Họ và Tên</label>
+                                <input type="text" name="Input.FullName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" name="Input.Email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Số Điện Thoại</label>
+                                <input type="text" name="Input.PhoneNumber" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Mật khẩu</label>
+                                <input type="password" name="Input.Password" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Xác nhận mật khẩu</label>
+                                <input type="password" name="Input.ConfirmPassword" class="form-control" required>
+                            </div>
+                            <button type="submit" class="submit-btn">Đăng Ký</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    *@
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <style>
+        .wheel-overlay{display:none;position:fixed;inset:0;background:rgba(6,10,20,.45);backdrop-filter:blur(6px);z-index:10000;align-items:center;justify-content:center;padding:24px}
+        .wheel-card{position:relative;max-width:820px;width:100%;background:linear-gradient(180deg,#0b1220,#141b2a);border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);padding:28px;color:#e8edf7}
+        .wheel-close{position:absolute;right:12px;top:10px;background:transparent;border:none;color:#e8edf7;font-size:22px;cursor:pointer;opacity:.8}
+        .wheel-layout{display:flex;gap:28px;align-items:center}
+        .wheel-left{flex:1;min-width:280px;display:flex;flex-direction:column;align-items:center}
+        .wheel-stage{position:relative;width:300px;height:300px}
+        .wheel-pointer{position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #d4af37;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+        .wheel-svg{border-radius:50%;background:radial-gradient(circle at 30% 30%, #fff, #f6f3ea);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+        .wheel-button{margin-top:14px;width:220px;padding:12px 18px;border:none;border-radius:999px;background:linear-gradient(90deg,#d4af37,#f6e27a);color:#1e2636;font-weight:800;letter-spacing:.3px;cursor:pointer;box-shadow:0 8px 18px rgba(212,175,55,.35)}
+        .wheel-status{margin:10px 0;color:#a9b4c7}
+        .wheel-result{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:18px;border-radius:14px;display:none}
+        .wheel-prize{font-weight:800;font-size:18px;margin-bottom:10px;color:#f6e27a}
+        .wheel-code-row{display:flex;gap:10px;align-items:center}
+        .wheel-code{flex:1;font-size:18px;padding:12px 14px;background:#0f1726;border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#e8edf7}
+        .wheel-copy{padding:12px 14px;border:none;border-radius:10px;background:#2fbf71;color:#0a151f;font-weight:700;cursor:pointer}
+        .wheel-expiry{margin-top:8px;color:#9aa6b2}
+    </style>
+    <div class="wheel-overlay" id="welcomeWheelModal">
+        <div class="wheel-card">
+            <button class="wheel-close" id="closeWheelBtn">&times;</button>
+            <div class="wheel-layout">
+                <div class="wheel-left">
+                    <div class="wheel-stage">
+                        <div id="wheelPointer" class="wheel-pointer"></div>
+                        <svg id="promoWheel" viewBox="0 0 200 200" width="300" height="300" class="wheel-svg"></svg>
+                    </div>
+                    <button id="spinWheelBtn" class="wheel-button">Quay ngay</button>
+                    <div id="wheelStatus" class="wheel-status"></div>
+                </div>
+                <div id="wheelResult" class="wheel-result">
+                    <div id="wheelPrizeText" class="wheel-prize"></div>
+                    <div class="wheel-code-row">
+                        <input id="wheelCouponCode" readonly value="" class="wheel-code" />
+                        <button id="copyCouponBtn" class="wheel-copy">Sao chép</button>
+                    </div>
+                    <div id="wheelCouponExpiry" class="wheel-expiry"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nút nổi vòng quay kiểu Shopee -->
+    <div id="wheelFab" style="display:none;position:fixed;right:16px;bottom:96px;z-index:9999;">
+        <div id="wheelFabInner" style="position:relative;width:72px;height:72px;border-radius:50%;background:#ff4d4f;box-shadow:0 8px 20px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;">
+            <div style="position:absolute;top:-8px;left:-8px;background:#ff3b30;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">1</div>
+            <div style="width:54px;height:54px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;">🎁</div>
+            <button id="wheelFabClose" title="Ẩn" style="position:absolute;right:-6px;top:-6px;width:22px;height:22px;border:none;border-radius:50%;background:#ff3b30;color:#fff;font-weight:700;cursor:pointer;">×</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const accountBtn = document.getElementById('accountBtn');
+        const authModal = document.getElementById('authModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const notificationArea = document.getElementById('notification');
+        const loginNotificationArea = document.getElementById('loginNotification');
+
+        // Bỏ qua việc bắt sự kiện click cho nút Tài Khoản để cho phép chuyển trang
+        // if(accountBtn) {
+        //     accountBtn.addEventListener('click', (e) => {
+        //         e.preventDefault();
+        //         if(authModal) authModal.style.display = 'flex';
+        //     });
+        // }
+        if(closeModalBtn) closeModalBtn.addEventListener('click', () => authModal.style.display = 'none');
+        if(authModal) authModal.addEventListener('click', (e) => { if (e.target === authModal) authModal.style.display = 'none'; });
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Xử lý form Đăng ký
+        if(registerForm) {
+            registerForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const formData = new FormData(registerForm);
+                const verificationToken = registerForm.querySelector('input[name="__RequestVerificationToken"]').value;
+                fetch('/Identity/Account/Register', {
+                    method: 'POST', credentials: 'same-origin',
+                    headers: { "RequestVerificationToken": verificationToken },
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        showNotification(data.message, true);
+                        setTimeout(() => {
+                           document.querySelector('.tab-button[data-tab="login"]').click();
+                        }, 2000);
+                    } else {
+                        showNotification(data.errors.join('<br>'), false);
+                    }
+                });
+            });
+        }
+
+
+            if (loginForm) {
+        loginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const formData = new FormData(loginForm);
+            const verificationToken = loginForm.querySelector('input[name="__RequestVerificationToken"]').value;
+
+            fetch('/Identity/Account/Login', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    "RequestVerificationToken": verificationToken,
+                    "X-Requested-With": "XMLHttpRequest"
+                },
+                body: formData
+            })
+            .then(res => {
+                if (!res.ok) {                    
+                    return res.text().then(text => {
+                        throw new Error(text || 'Server returned an error.');
+                    });
+                }
+                
+                return res.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    if (data.shouldShowWheel) {
+                        openWelcomeWheel();
+                        showLoginNotification('Đăng nhập thành công!', true);
+                    } else {
+                        showLoginNotification('Đăng Nhập Thành Công! Đang Tải Lại Trang...', true);
+                        setTimeout(() => window.location.reload(), 1200);
+                    }
+                } else {
+                    showLoginNotification(data.message || 'Đăng Nhập Thất Bại!', false);
+                }
+            })
+            .catch(error => {
+                console.error('Lỗi khi đăng nhập:', error.message);
+                showLoginNotification('Tài khoản hoặc mật khẩu không đúng.', false);
+            });
+        });
+    }
+
+        function showNotification(message, isSuccess) {
+            notificationArea.innerHTML = message;
+            notificationArea.className = `notification ${isSuccess ? 'success' : 'error'}`;
+            notificationArea.style.display = 'block';
+        }
+        function showLoginNotification(message, isSuccess) {
+            loginNotificationArea.innerHTML = message;
+            loginNotificationArea.className = `notification ${isSuccess ? 'success' : 'error'}`;
+            loginNotificationArea.style.display = 'block';
+        }
+
+        function openWelcomeWheel() {
+            const modal = document.getElementById('welcomeWheelModal');
+            const spinBtn = document.getElementById('spinWheelBtn');
+            const closeBtn = document.getElementById('closeWheelBtn');
+            const resultBox = document.getElementById('wheelResult');
+            const status = document.getElementById('wheelStatus');
+            const wheel = document.getElementById('promoWheel');
+            const prizeText = document.getElementById('wheelPrizeText');
+            const couponCodeEl = document.getElementById('wheelCouponCode');
+            const copyBtn = document.getElementById('copyCouponBtn');
+            const expiryEl = document.getElementById('wheelCouponExpiry');
+
+            resultBox.style.display = 'none';
+            status.textContent = 'Chúc bạn may mắn!';
+            modal.style.display = 'flex';
+
+            const close = () => { modal.style.display = 'none'; window.location.reload(); };
+            closeBtn.onclick = close;
+            modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+
+            // Vẽ vòng quay đơn giản bằng SVG
+            function drawWheel(items) {
+                if (!wheel) return;
+                while (wheel.firstChild) wheel.removeChild(wheel.firstChild);
+                const cx = 100, cy = 100, r = 95;
+                const n = items.length;
+                for (let i = 0; i < n; i++) {
+                    const start = (2*Math.PI * i)/n - Math.PI/2;
+                    const end = (2*Math.PI * (i+1))/n - Math.PI/2;
+                    const x1 = cx + r * Math.cos(start);
+                    const y1 = cy + r * Math.sin(start);
+                    const x2 = cx + r * Math.cos(end);
+                    const y2 = cy + r * Math.sin(end);
+                    const largeArc = (end - start) > Math.PI ? 1 : 0;
+                    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+                    const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+                    path.setAttribute('d', d);
+                    path.setAttribute('fill', i % 2 === 0 ? '#ffcc4d' : '#ffe69a');
+                    wheel.appendChild(path);
+
+                    const mid = (start + end) / 2;
+                    const tx = cx + (r - 35) * Math.cos(mid);
+                    const ty = cy + (r - 35) * Math.sin(mid);
+                    const text = document.createElementNS('http://www.w3.org/2000/svg','text');
+                    text.setAttribute('x', String(tx));
+                    text.setAttribute('y', String(ty));
+                    text.setAttribute('fill', '#333');
+                    text.setAttribute('font-size', '8');
+                    text.setAttribute('text-anchor', 'middle');
+                    text.setAttribute('dominant-baseline', 'middle');
+                    text.textContent = items[i].label.replace('Giảm','-');
+                    wheel.appendChild(text);
+                }
+                const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+                circle.setAttribute('cx','100'); circle.setAttribute('cy','100'); circle.setAttribute('r','18');
+                circle.setAttribute('fill','#004274');
+                wheel.appendChild(circle);
+            }
+
+            // Lấy danh sách mục để vẽ vòng quay
+            fetch('/Promotions/WelcomeWheelOptions')
+                .then(r => r.json())
+                .then(d => { if (d.success) drawWheel(d.options); });
+
+            // Sao chép mã
+            if (copyBtn) {
+                copyBtn.onclick = () => {
+                    const text = couponCodeEl?.textContent || '';
+                    navigator.clipboard.writeText(text).then(() => {
+                        copyBtn.textContent = 'Đã sao chép';
+                        setTimeout(() => copyBtn.textContent = 'Sao chép', 1500);
+                    }).catch(()=>{});
+                };
+            }
+
+            // Hiệu ứng quay (chỉ là animation, không quyết định giải)
+            function animateSpin(cb) {
+                const totalTurns = 5 + Math.random()*2;
+                const duration = 2200;
+                wheel.style.transition = `transform ${duration}ms cubic-bezier(.23,1,.32,1)`;
+                wheel.style.transform = `rotate(${totalTurns*360}deg)`;
+                setTimeout(() => { wheel.style.transition = ''; wheel.style.transform = ''; cb && cb(); }, duration+50);
+            }
+
+            spinBtn.onclick = () => {
+                spinBtn.disabled = true;
+                status.textContent = 'Đang quay...';
+                animateSpin(() => {
+                    fetch('/Promotions/SpinWelcomeWheel', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || ''
+                        },
+                        body: JSON.stringify({})
+                    })
+                    .then(r => r.json())
+                    .then(d => {
+                        if (!d.success) { status.textContent = d.message || 'Có lỗi xảy ra.'; spinBtn.disabled = false; return; }
+                        status.textContent = 'Chúc mừng!';
+                        resultBox.style.display = 'block';
+                        if (prizeText) prizeText.textContent = d.prize;
+                        if (couponCodeEl) couponCodeEl.value = d.code;
+                        if (expiryEl) expiryEl.textContent = `Hết hạn: ${new Date(d.expiresAt).toLocaleDateString('vi-VN')}`;
+                    })
+                    .catch(() => { status.textContent = 'Có lỗi xảy ra.'; spinBtn.disabled = false; });
+                });
+            };
+        }
+
+        // Nút nổi vòng quay kiểu Shopee
+        function showWheelFab() {
+            const fab = document.getElementById('wheelFab');
+            const inner = document.getElementById('wheelFabInner');
+            const closeBtn = document.getElementById('wheelFabClose');
+            if (!fab || !inner || !closeBtn) return;
+            if (localStorage.getItem('wheelFabClosed') === '1') return;
+            fab.style.display = 'block';
+            inner.onclick = (e) => {
+                const target = e.target;
+                if (target && target.id === 'wheelFabClose') return;
+                fab.style.display = 'none';
+                if (typeof openWelcomeWheel === 'function') openWelcomeWheel();
+            };
+            closeBtn.onclick = (e) => { e.stopPropagation(); fab.style.display = 'none'; localStorage.setItem('wheelFabClosed', '1'); };
+        }
+
+        @if (SignInManager.IsSignedIn(User))
+        {
+            var currentUser = await UserManager.GetUserAsync(User);
+            if (currentUser != null && !currentUser.HasSpunWelcomeWheel)
+            {
+                @:if (typeof showWheelFab === 'function') { showWheelFab(); }
+            }
+        }
+
+    });
+</script>
+</html>

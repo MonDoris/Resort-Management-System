@@ -1,0 +1,439 @@
+@{
+    ViewData["Title"] = "Thêm đặt phòng";
+    Layout = "_AdminLayout";
+    var customers = ViewBag.Customers as IEnumerable<dynamic> ?? new List<dynamic>();
+    var rooms = ViewBag.Rooms as List<LuxuryResort.Models.Room> ?? new List<LuxuryResort.Models.Room>();
+    var roomInstances = ViewBag.RoomInstances as List<LuxuryResort.Areas.Admin.Models.RoomInstance> ?? new List<LuxuryResort.Areas.Admin.Models.RoomInstance>();
+    var paymentMethods = ViewBag.PaymentMethods as List<string> ?? new List<string>();
+}
+
+<style>
+    .booking-form {
+        background: #fff;
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    .form-section {
+        margin-bottom: 2rem;
+    }
+    .form-section-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #4CAF50;
+    }
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .form-group label {
+        font-weight: 600;
+        font-size: 0.875rem;
+        color: #555;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #4CAF50;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+    }
+    .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+    .price-display {
+        background: #f0f7f0;
+        padding: 1rem;
+        border-radius: 6px;
+        margin-top: 1rem;
+        font-weight: 600;
+        color: #2e7d32;
+    }
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #eee;
+    }
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 0.9rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .btn-primary {
+        background: #4CAF50;
+        color: white;
+    }
+    .btn-primary:hover {
+        background: #45a049;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+    }
+    .btn-secondary {
+        background: #f5f5f5;
+        color: #333;
+    }
+    .btn-secondary:hover {
+        background: #e0e0e0;
+    }
+    .alert {
+        padding: 1rem;
+        border-radius: 6px;
+        margin-bottom: 1.5rem;
+    }
+    .alert-danger {
+        background: #fee;
+        border: 1px solid #fcc;
+        color: #c33;
+    }
+    .text-danger {
+        color: #c33;
+        font-size: 0.875rem;
+    }
+</style>
+
+<div class="page-header">
+    <h1>@ViewData["Title"]</h1>
+</div>
+
+@if (ViewData.ModelState.ErrorCount > 0)
+{
+    <div class="alert alert-danger">
+        <strong>Vui lòng sửa các lỗi sau:</strong>
+        <ul style="margin: 0.5rem 0 0 1.5rem; padding: 0;">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<div class="booking-form">
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-section">
+            <h3 class="form-section-title">Thông tin khách hàng</h3>
+            
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label style="margin-bottom: 0.75rem; display: block;">Chọn phương thức <span style="color: red;">*</span></label>
+                    <div style="display: flex; gap: 2rem; margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
+                            <input type="radio" name="customerType" value="existing" id="customerTypeExisting" checked onchange="toggleCustomerInput()" />
+                            <span>Chọn khách hàng có sẵn</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
+                            <input type="radio" name="customerType" value="new" id="customerTypeNew" onchange="toggleCustomerInput()" />
+                            <span>Nhập thông tin khách hàng mới</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chọn khách hàng có sẵn -->
+            <div id="existingCustomerSection" class="customer-input-section">
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="userId">Khách hàng <span style="color: red;">*</span></label>
+                        <select id="userId" name="userId">
+                            <option value="">-- Chọn khách hàng --</option>
+                            @foreach (dynamic customer in customers)
+                            {
+                                <option value="@((string)customer.Id)">@((string)customer.FullName) (@((string)customer.Email))</option>
+                            }
+                        </select>
+                        @if (ViewData.ModelState["userId"]?.Errors.Count > 0)
+                        {
+                            <span class="text-danger">@ViewData.ModelState["userId"].Errors[0].ErrorMessage</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nhập thông tin khách hàng mới -->
+            <div id="newCustomerSection" class="customer-input-section" style="display: none;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerFullName">Họ và tên <span style="color: red;">*</span></label>
+                        <input type="text" id="customerFullName" name="customerFullName" placeholder="Nhập họ và tên" />
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email <span style="color: red;">*</span></label>
+                        <input type="email" id="customerEmail" name="customerEmail" placeholder="example@email.com" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerPhone">Số điện thoại</label>
+                        <input type="tel" id="customerPhone" name="customerPhone" placeholder="0123456789" />
+                    </div>
+                    <div class="form-group">
+                        <label for="customerDateOfBirth">Ngày sinh</label>
+                        <input type="date" id="customerDateOfBirth" name="customerDateOfBirth" max="@DateTime.Now.AddYears(-18).ToString("yyyy-MM-dd")" />
+                        <small style="color: #666; margin-top: 0.25rem; display: block;">Chỉ cần nếu khách hàng mới, tối thiểu 18 tuổi</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3 class="form-section-title">Thông tin đặt phòng</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="roomId">Hạng phòng <span style="color: red;">*</span></label>
+                    <select id="roomId" name="roomId" required onchange="updatePrice()">
+                        <option value="">-- Chọn hạng phòng --</option>
+                        @foreach (var room in rooms)
+                        {
+                            <option value="@room.Id" data-price="@room.PricePerNight">@room.Type - @room.PricePerNight.ToString("N0") VNĐ/đêm</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="roomInstanceId">Phòng cụ thể (Tùy chọn)</label>
+                    <select id="roomInstanceId" name="roomInstanceId">
+                        <option value="">-- Tự động chọn --</option>
+                        @foreach (var instance in roomInstances)
+                        {
+                            <option value="@instance.Id" data-room-id="@instance.RoomId" style="display: none;">@instance.Room.Type - Phòng @instance.RoomNumber</option>
+                        }
+                    </select>
+                    <small style="color: #666; margin-top: 0.25rem;">Để trống để hệ thống tự động chọn phòng trống</small>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="checkInDate">Ngày nhận phòng <span style="color: red;">*</span></label>
+                    <input type="date" id="checkInDate" name="checkInDate" required min="@DateTime.Now.ToString("yyyy-MM-dd")" onchange="updatePrice(); updateRoomInstances();" />
+                </div>
+                <div class="form-group">
+                    <label for="checkOutDate">Ngày trả phòng <span style="color: red;">*</span></label>
+                    <input type="date" id="checkOutDate" name="checkOutDate" required min="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")" onchange="updatePrice(); updateRoomInstances();" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="adults">Số người lớn <span style="color: red;">*</span></label>
+                    <input type="number" id="adults" name="adults" min="1" value="1" required />
+                </div>
+                <div class="form-group">
+                    <label for="children">Số trẻ em</label>
+                    <input type="number" id="children" name="children" min="0" value="0" />
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3 class="form-section-title">Thanh toán</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="paymentMethod">Phương thức thanh toán <span style="color: red;">*</span></label>
+                    <select id="paymentMethod" name="paymentMethod" required>
+                        @foreach (var method in paymentMethods)
+                        {
+                            var methodName = method == "hotel" ? "Tại khách sạn" : method.ToUpper();
+                            <option value="@method">@methodName</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="status">Trạng thái <span style="color: red;">*</span></label>
+                    <select id="status" name="status" required>
+                        <option value="Confirmed" selected>Xác nhận</option>
+                        <option value="Pending">Chờ xác nhận</option>
+                        <option value="Payment_Pending">Chờ thanh toán</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="totalAmount">Tổng tiền (VNĐ)</label>
+                    <input type="number" id="totalAmount" name="totalAmount" min="0" step="1000" readonly />
+                    <small style="color: #666; margin-top: 0.25rem;">Tự động tính dựa trên số đêm và giá phòng</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3 class="form-section-title">Yêu cầu đặc biệt (Tùy chọn)</h3>
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label for="specialRequest">Ghi chú</label>
+                    <textarea id="specialRequest" name="specialRequest" placeholder="Nhập yêu cầu đặc biệt hoặc ghi chú..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div asp-validation-summary="All" class="text-danger" style="margin-top: 1rem; padding: 1rem; background: #fff5f5; border: 1px solid #ffcdd2; border-radius: 6px;"></div>
+
+        <div class="form-actions">
+            <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Tạo đặt phòng
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function updatePrice() {
+        const roomSelect = document.getElementById('roomId');
+        const checkInDate = document.getElementById('checkInDate').value;
+        const checkOutDate = document.getElementById('checkOutDate').value;
+        const totalAmountInput = document.getElementById('totalAmount');
+
+        if (!roomSelect.value || !checkInDate || !checkOutDate) {
+            totalAmountInput.value = '';
+            return;
+        }
+
+        const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+        const pricePerNight = parseFloat(selectedOption.getAttribute('data-price')) || 0;
+
+        const checkIn = new Date(checkInDate);
+        const checkOut = new Date(checkOutDate);
+        const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+
+        if (nights > 0) {
+            const total = pricePerNight * nights;
+            totalAmountInput.value = Math.round(total);
+        } else {
+            totalAmountInput.value = '';
+        }
+    }
+
+    function updateRoomInstances() {
+        const roomId = document.getElementById('roomId').value;
+        const roomInstanceSelect = document.getElementById('roomInstanceId');
+        const checkInDate = document.getElementById('checkInDate').value;
+        const checkOutDate = document.getElementById('checkOutDate').value;
+
+        // Hiện/ẩn room instances dựa trên roomId
+        for (let i = 0; i < roomInstanceSelect.options.length; i++) {
+            const option = roomInstanceSelect.options[i];
+            if (option.value === '') {
+                option.style.display = '';
+                continue;
+            }
+
+            const optionRoomId = option.getAttribute('data-room-id');
+            if (optionRoomId === roomId) {
+                option.style.display = '';
+            } else {
+                option.style.display = 'none';
+            }
+        }
+
+        // Reset selection nếu phòng đã chọn không thuộc hạng phòng đã chọn
+        if (roomInstanceSelect.value) {
+            const selectedOption = roomInstanceSelect.options[roomInstanceSelect.selectedIndex];
+            if (selectedOption.getAttribute('data-room-id') !== roomId && selectedOption.value !== '') {
+                roomInstanceSelect.value = '';
+            }
+        }
+    }
+
+    // Update room instances khi chọn hạng phòng
+    document.getElementById('roomId').addEventListener('change', updateRoomInstances);
+
+    function toggleCustomerInput() {
+        const customerType = document.querySelector('input[name="customerType"]:checked').value;
+        const existingSection = document.getElementById('existingCustomerSection');
+        const newSection = document.getElementById('newCustomerSection');
+        const userIdSelect = document.getElementById('userId');
+        const customerFullName = document.getElementById('customerFullName');
+        const customerEmail = document.getElementById('customerEmail');
+        const customerPhone = document.getElementById('customerPhone');
+        const customerDateOfBirth = document.getElementById('customerDateOfBirth');
+
+        if (customerType === 'existing') {
+            existingSection.style.display = 'block';
+            newSection.style.display = 'none';
+            userIdSelect.required = true;
+            customerFullName.required = false;
+            customerEmail.required = false;
+            customerPhone.required = false;
+            customerDateOfBirth.required = false;
+        } else {
+            existingSection.style.display = 'none';
+            newSection.style.display = 'block';
+            userIdSelect.required = false;
+            customerFullName.required = true;
+            customerEmail.required = true;
+            customerPhone.required = false;
+            customerDateOfBirth.required = false;
+        }
+    }
+
+    // Validate form trước khi submit
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const customerType = document.querySelector('input[name="customerType"]:checked').value;
+        
+        if (customerType === 'existing') {
+            const userId = document.getElementById('userId').value;
+            if (!userId) {
+                e.preventDefault();
+                alert('Vui lòng chọn khách hàng');
+                return false;
+            }
+            // Đặt required cho userId khi chọn existing
+            document.getElementById('userId').required = true;
+        } else {
+            // Bỏ required cho userId khi chọn new
+            document.getElementById('userId').required = false;
+            const fullName = document.getElementById('customerFullName').value.trim();
+            const email = document.getElementById('customerEmail').value.trim();
+            
+            if (!fullName || !email) {
+                e.preventDefault();
+                alert('Vui lòng nhập đầy đủ thông tin khách hàng (Họ tên và Email)');
+                return false;
+            }
+            
+            // Validate email format - simple check
+            if (email.indexOf('@@') === -1 || email.indexOf('.') === -1 || email.length < 5) {
+                e.preventDefault();
+                alert('Email không hợp lệ');
+                return false;
+            }
+        }
+    });
+</script>
+

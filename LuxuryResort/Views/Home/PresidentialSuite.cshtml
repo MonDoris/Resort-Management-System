@@ -1,0 +1,274 @@
+﻿@model LuxuryResort.Models.Room
+@using Microsoft.AspNetCore.Identity
+@using LuxuryResort.Areas.Identity.Data
+@inject SignInManager<LuxuryResortUser> SignInManager
+@{
+    ViewData["Title"] = "Presidential Suite";
+    var isLoggedIn = SignInManager.IsSignedIn(User);
+    var currentPath = Context.Request.Path;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/presidential-suite.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+}
+
+<main class="presidential-suite-page">
+    <!-- Hero Section với Background Fullscreen -->
+    <section class="presidential-hero">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-text">Presidential Excellence</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line-1">Presidential</span>
+                <span class="title-line-2">Suite</span>
+            </h1>
+            <p class="hero-subtitle">Đỉnh cao của sự sang trọng và đẳng cấp</p>
+            <div class="hero-description">
+                <p>Không gian sống hoàng gia rộng 250m² với tầm nhìn panorama bao trọn đại dương và đường chân trời. Mỗi chi tiết được chăm chút tỉ mỉ như một tác phẩm nghệ thuật, mang đến trải nghiệm nghỉ dưỡng vượt trên cả sự mong đợi.</p>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span>Khám phá</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Suite Overview Section -->
+    <section class="suite-overview">
+        <div class="container">
+            <div class="overview-content">
+                <div class="overview-text">
+                    <h2 class="section-heading">Không Gian Hoàng Gia</h2>
+                    <p class="section-lead">
+                        Presidential Suite là biểu tượng của sự hoàn hảo, nơi kết hợp hài hòa giữa kiến trúc cổ điển và hiện đại. 
+                        Từng không gian được thiết kế để mang lại cảm giác riêng tư tuyệt đối và tiện nghi tối đa.
+                    </p>
+                    <div class="overview-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">250</div>
+                            <div class="stat-label">m²</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">4</div>
+                            <div class="stat-label">Phòng Ngủ</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">360°</div>
+                            <div class="stat-label">View Biển</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="overview-image">
+                    <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg" alt="Presidential Suite Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Luxury Gallery Section -->
+    <section class="luxury-gallery">
+        <div class="container">
+            <div class="gallery-header">
+                <h2 class="section-heading">Khám Phá Không Gian</h2>
+                <p class="section-subtitle">Mỗi góc độ đều là một tuyệt tác</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item gallery-item-large">
+                    <img src="https://images.pexels.com/photos/279746/pexels-photo-279746.jpeg" alt="Phòng khách sang trọng">
+                    <div class="gallery-overlay">
+                        <h3>Phòng Khách Hoàng Gia</h3>
+                        <p>Không gian tiếp khách rộng rãi với nội thất cao cấp</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/3634741/pexels-photo-3634741.jpeg" alt="Ban công panorama">
+                    <div class="gallery-overlay">
+                        <h3>Ban Công Panorama</h3>
+                        <p>Tầm nhìn 360° ra đại dương</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/6585764/pexels-photo-6585764.jpeg" alt="Phòng tắm cẩm thạch">
+                    <div class="gallery-overlay">
+                        <h3>Phòng Tắm Master</h3>
+                        <p>Bồn tắm Jacuzzi và spa riêng</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/261045/pexels-photo-261045.jpeg" alt="Phòng ngủ master">
+                    <div class="gallery-overlay">
+                        <h3>Phòng Ngủ Master</h3>
+                        <p>Giường king size với view biển</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Amenities Section -->
+    <section class="premium-amenities">
+        <div class="container">
+            <div class="amenities-header">
+                <h2 class="section-heading">Tiện Nghi Độc Quyền</h2>
+                <p class="section-subtitle">Dịch vụ được cá nhân hóa đến từng chi tiết</p>
+            </div>
+            <div class="amenities-grid">
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3>Quản Gia Riêng</h3>
+                    <p>Đội ngũ quản gia chuyên nghiệp phục vụ 24/7, sẵn sàng đáp ứng mọi yêu cầu của bạn.</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Đầu Bếp Riêng</h3>
+                    <p>Đầu bếp riêng sẵn sàng chế biến các món ăn theo sở thích và yêu cầu cá nhân của bạn.</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Xe Hạng Sang</h3>
+                    <p>Dịch vụ đưa đón sân bay bằng xe limousine hoặc xe hạng sang theo yêu cầu.</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Spa Riêng</h3>
+                    <p>Phòng spa riêng với các liệu pháp trị liệu cao cấp ngay tại suite của bạn.</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-wine-glass"></i>
+                    </div>
+                    <h3>Quầy Bar Cá Nhân</h3>
+                    <p>Quầy bar được cá nhân hóa với các loại rượu và đồ uống cao cấp theo yêu cầu.</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3>Hồ Bơi Infinity</h3>
+                    <p>Hồ bơi vô cực riêng với view tuyệt đẹp ra đại dương, chỉ dành riêng cho bạn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exclusive Features Section -->
+    <section class="exclusive-features">
+        <div class="container">
+            <div class="features-content">
+                <div class="features-image">
+                    <img src="https://images.pexels.com/photos/271743/pexels-photo-271743.jpeg" alt="Không gian sống sang trọng">
+                </div>
+                <div class="features-list">
+                    <h2 class="section-heading">Đặc Quyền Dành Riêng</h2>
+                    <ul class="features-items">
+                        <li class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Hệ Thống Âm Thanh Bang & Olufsen</h4>
+                                <p>Trải nghiệm âm thanh vòm đẳng cấp thế giới</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Smart Home Technology</h4>
+                                <p>Điều khiển toàn bộ không gian bằng hệ thống tự động hóa</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Phòng Tắm Cẩm Thạch</h4>
+                                <p>Phòng tắm master với đá cẩm thạch Ý và bồn Jacuzzi</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Phòng Ăn Riêng</h4>
+                                <p>Phòng ăn riêng biệt với bàn ăn cho 8 người</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Butler Service</h4>
+                                <p>Dịch vụ quản gia cá nhân phục vụ suốt kỳ nghỉ</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking CTA Section -->
+    <section class="presidential-booking-cta">
+        <div class="container">
+            <div class="booking-content">
+                <div class="booking-text">
+                    <h2 class="cta-title">Trải Nghiệm Đẳng Cấp Tổng Thống</h2>
+                    <p class="cta-description">
+                        Hãy để chúng tôi tạo nên một kỳ nghỉ đáng nhớ nhất trong cuộc đời bạn. 
+                        Mỗi khoảnh khắc tại Presidential Suite đều là một kỷ niệm quý giá.
+                    </p>
+                    <div class="cta-price">
+                        <span class="price-label">Giá từ</span>
+                        <span class="price-amount">55.000.000</span>
+                        <span class="price-currency">VNĐ</span>
+                        <span class="price-period">/ đêm</span>
+                    </div>
+                </div>
+                <div class="booking-action">
+                    @if (isLoggedIn)
+                    {
+                        <a href="/Booking?roomId=@Model.Id" class="presidential-btn">
+                            <span>Đặt Phòng Ngay</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="/Home/LoginUser?returnUrl=@Uri.EscapeDataString(currentPath)" class="presidential-btn">
+                            <span>Đặt Phòng Ngay</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    }
+                    <p class="booking-note">Hoặc liên hệ trực tiếp: <strong>+84 123 456 789</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script>
+        // Smooth scroll cho hero indicator
+        document.querySelector('.hero-scroll-indicator')?.addEventListener('click', function() {
+            document.querySelector('.suite-overview')?.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Gallery hover effects
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+}

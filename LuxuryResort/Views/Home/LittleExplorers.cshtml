@@ -1,0 +1,266 @@
+@{
+    ViewData["Title"] = "The Little Explorers - Câu Lạc Bộ Trẻ Em";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/little-explorers.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+}
+
+<main class="little-explorers-page">
+    <!-- Hero Section -->
+    <section class="explorers-hero">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-child"></i>
+                <span>Vui Chơi Cho Bé</span>
+            </div>
+            <h1 class="hero-title">The Little Explorers</h1>
+            <p class="hero-subtitle">Không gian vui chơi an toàn và sáng tạo cho trẻ em từ 4-12 tuổi</p>
+        </div>
+        <div class="hero-scroll">
+            <span>Khám phá</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <section class="explorers-main-section">
+        <div class="container">
+            <div class="main-content">
+                <div class="content-image">
+                    <img src="~/lib/vuichoi.png" alt="The Little Explorers Play Area">
+                </div>
+                <div class="content-text">
+                    <div class="text-badge">VUI CHƠI CHO BÉ</div>
+                    <h2 class="content-title">The Little Explorers</h2>
+                    <p class="content-description">
+                        Câu lạc bộ trẻ em "The Little Explorers" là một không gian vui chơi an toàn và sáng tạo, 
+                        với nhiều hoạt động trong nhà và ngoài trời được giám sát bởi đội ngũ nhân viên chuyên nghiệp. 
+                        Bé yêu sẽ có những giờ phút khám phá và học hỏi thú vị.
+                    </p>
+                    <div class="content-features">
+                        <div class="feature-item">
+                            <i class="fas fa-user"></i>
+                            <div>
+                                <h4>Độ tuổi</h4>
+                                <p>4 - 12 tuổi</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-tags"></i>
+                            <div>
+                                <h4>Miễn phí</h4>
+                                <p>Cho khách lưu trú</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-paint-brush"></i>
+                            <div>
+                                <h4>Hoạt động</h4>
+                                <p>Nghệ thuật, kể chuyện</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#activities" class="cta-button">
+                        <span>Tìm Hiểu Thêm</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="activities-section" id="activities">
+        <div class="container">
+            <div class="activities-header">
+                <h2 class="section-title">Hoạt Động Thú Vị</h2>
+                <p class="section-subtitle">Những điều bé yêu sẽ được trải nghiệm tại The Little Explorers</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Nghệ Thuật & Thủ Công</h3>
+                    <p>Bé được tự do sáng tạo với màu sắc, giấy, đất nặn và nhiều vật liệu an toàn khác</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Kể Chuyện</h3>
+                    <p>Những câu chuyện thú vị được kể bởi các cô giáo giàu kinh nghiệm, khơi gợi trí tưởng tượng</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Vui Chơi Ngoài Trời</h3>
+                    <p>Khu vực sân chơi ngoài trời rộng rãi với thiết bị an toàn, được giám sát chặt chẽ</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Trò Chơi Giáo Dục</h3>
+                    <p>Các trò chơi vừa vui vừa học, phát triển tư duy và kỹ năng cho bé</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Âm Nhạc & Nhảy</h3>
+                    <p>Bé được hát, nhảy và cảm nhận nhịp điệu qua các hoạt động âm nhạc vui nhộn</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Hoạt Động Nhóm</h3>
+                    <p>Khuyến khích bé giao tiếp, hợp tác và phát triển kỹ năng xã hội qua các hoạt động nhóm</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Section -->
+    <section class="safety-section">
+        <div class="container">
+            <div class="safety-content">
+                <div class="safety-text">
+                    <h2 class="section-title">An Toàn Là Ưu Tiên Hàng Đầu</h2>
+                    <p class="section-lead">
+                        Tại The Little Explorers, chúng tôi đảm bảo mọi hoạt động đều được giám sát bởi đội ngũ 
+                        nhân viên được đào tạo chuyên nghiệp. Tất cả thiết bị và đồ chơi đều được kiểm tra 
+                        thường xuyên về độ an toàn.
+                    </p>
+                    <div class="safety-features">
+                        <div class="safety-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Nhân viên được đào tạo chuyên nghiệp</span>
+                        </div>
+                        <div class="safety-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Thiết bị được kiểm tra định kỳ</span>
+                        </div>
+                        <div class="safety-item">
+                            <i class="fas fa-heart"></i>
+                            <span>Môi trường thân thiện và an toàn</span>
+                        </div>
+                        <div class="safety-item">
+                            <i class="fas fa-eye"></i>
+                            <span>Giám sát 24/7 trong giờ hoạt động</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="safety-image">
+                    <img src="https://images.pexels.com/photos/1205651/pexels-photo-1205651.jpeg" alt="Safe Play Area">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="schedule-section">
+        <div class="container">
+            <div class="schedule-header">
+                <h2 class="section-title">Lịch Hoạt Động</h2>
+                <p class="section-subtitle">Chương trình hoạt động hàng ngày tại The Little Explorers</p>
+            </div>
+            <div class="schedule-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">09:00 - 10:00</div>
+                    <div class="timeline-content">
+                        <h4>Hoạt Động Buổi Sáng</h4>
+                        <p>Nghệ thuật sáng tạo, vẽ tranh và làm thủ công</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">10:00 - 11:00</div>
+                    <div class="timeline-content">
+                        <h4>Kể Chuyện & Đọc Sách</h4>
+                        <p>Khám phá thế giới qua những câu chuyện thú vị</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">11:00 - 12:00</div>
+                    <div class="timeline-content">
+                        <h4>Vui Chơi Ngoài Trời</h4>
+                        <p>Hoạt động thể chất và vui chơi tự do</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">14:00 - 15:00</div>
+                    <div class="timeline-content">
+                        <h4>Âm Nhạc & Nhảy</h4>
+                        <p>Hát, nhảy và cảm nhận nhịp điệu</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">15:00 - 16:00</div>
+                    <div class="timeline-content">
+                        <h4>Hoạt Động Nhóm</h4>
+                        <p>Trò chơi giáo dục và hoạt động hợp tác</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title">Đăng Ký Tham Gia</h2>
+                <p class="section-subtitle">
+                    The Little Explorers hoàn toàn miễn phí cho khách lưu trú tại resort. 
+                    Vui lòng liên hệ lễ tân để đăng ký cho bé yêu của bạn.
+                </p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Hotline</h4>
+                            <p>+84 123 456 789</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Giờ hoạt động</h4>
+                            <p>09:00 - 18:00 hàng ngày</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Vị trí</h4>
+                            <p>Tầng 1 - Resort Main Building</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script>
+        // Smooth scroll
+        document.querySelector('.hero-scroll')?.addEventListener('click', function() {
+            document.querySelector('.explorers-main-section')?.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.querySelector('.cta-button')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('#activities')?.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+}
+
